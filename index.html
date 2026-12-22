@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Varredura da Vila — material de fã, não oficial. Ferramentas gratuitas para jogadores de Clash of Clans, pela Brechó Virtual 10.">
+<meta name="theme-color" content="#071a3a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Varredura da Vila (fã) — Brechó Virtual 10">
+<meta property="og:description" content="Material de fã, não oficial. Ferramentas gratuitas para a sua vila.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/marca.png">
+<link rel="icon" href="assets/marca.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Varredura da Vila (fã) — Brechó Virtual 10</title>
+<style>
+:root{color-scheme:dark;--bg:#071a3a;--card:#0d2a5c;--gold:#ffd23f;--txt:#fff;--mut:#c7d7f5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#071a3a,#04102a);color:var(--txt)}
+main{max-width:880px;margin:auto;padding:20px 16px 48px}
+.fan{background:#fff3cd;color:#5c4300;border-radius:12px;padding:10px 14px;font-weight:700;text-align:center}
+header{text-align:center;padding:24px 0 8px}header img{width:min(320px,80vw);border-radius:20px}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.4em 0 .1em}h2{color:var(--gold)}
+p{color:var(--mut);line-height:1.55}.card{background:var(--card);border:1px solid #ffffff22;border-radius:18px;padding:18px;margin:16px 0}
+textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid #ffffff33;background:#04102a;color:#fff;padding:12px;font:14px ui-monospace,monospace}
+button{background:var(--gold);color:#231a00;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer;margin:8px 8px 0 0}
+button.sec{background:#fff;color:#071a3a}pre{white-space:pre-wrap;background:#04102a;border-radius:12px;padding:14px;min-height:54px}
+.pix{font-size:1.05rem;word-break:break-all;background:#04102a;padding:12px;border-radius:12px}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding-top:20px}a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<div class="fan">Material de fã, não oficial — sem afiliação ou endosso da Supercell.</div>
+<header>
+<img src="assets/marca.png" alt="Varredura da Vila — Brechó Virtual 10">
+<h1>Varredura da Vila</h1>
+<p><strong>100% gratuito.</strong> Ferramentas para cuidar da sua vila, pela Brechó Virtual 10. Instale na tela inicial do celular pelo menu do navegador.</p>
+</header>
+
+<section class="card">
+<h2>🔍 Varredura pelo JSON da vila</h2>
+<p>Cole abaixo o JSON exportado da sua vila. A análise acontece <strong>só no seu aparelho</strong> — nada é enviado para servidor nenhum.</p>
+<textarea id="json" placeholder='Cole aqui o JSON da vila, ex.: {"buildings":[...]}' aria-label="JSON da vila"></textarea>
+<button id="analisar" type="button">Analisar minha vila</button>
+<button id="limpar" class="sec" type="button">Limpar</button>
+<pre id="resultado" aria-live="polite">Aguardando o JSON da vila…</pre>
+</section>
+
+<section class="card">
+<h2>❤️ Apoiar a vila</h2>
+<p>Apoio a partir de <strong>R$ 5</strong>, só se quiser. A chave Pix é o e-mail:</p>
+<div class="pix">contatobrechovirtual10@gmail.com</div>
+<p><strong>Atenção: no final é o número 10.</strong></p>
+<button id="copiarPix" type="button">Copiar chave Pix (e-mail)</button>
+<p id="pixOk" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>📬 Contato</h2>
+<p>Dúvidas, review da vila e apoiadores: <a href="mailto:contatobrechovirtual10@gmail.com">contatobrechovirtual10@gmail.com</a></p>
+</section>
+
+<footer>
+<p>Varredura da Vila é material de fã feito pela Brechó Virtual 10. Clash of Clans e imagens do jogo são marcas e direitos da Supercell. Este site não é afiliado, patrocinado nem endossado pela Supercell.</p>
+</footer>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
