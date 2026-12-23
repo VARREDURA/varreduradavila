@@ -436,14 +436,14 @@ views.skins=()=>{
 };
 function bindSkins(root){
   const now=new Date();
-  const soon=D.skins.filter(s=>{const r=skinReturn(s);return s.exclusive===0&&r&&(r-now)/86400000>=-31&&(r-now)/86400000<=75}).sort((a,b)=>skinReturn(a)-skinReturn(b));
+  const soon=D.skins.filter(s=>{const r=skinReturn(s);return s.exclusive===0&&r&&(r-now)/86400000>=0&&(r-now)/86400000<=75}).sort((a,b)=>skinReturn(a)-skinReturn(b));
   root.querySelector('#skinSoon').innerHTML=soon.length?`<h3>🔜 Voltando em breve</h3>${soon.slice(0,8).map(s=>`<p><strong>${esc(s.name)}</strong> (${esc(s.heroName)}) — volta estimada em ${skinReturn(s).toLocaleDateString('pt-BR')} <button class="btn ghost skin-alarm" data-name="${esc(s.name)}" data-date="${s.estimatedReturnDate}">⏰ Alarmar dia 15</button></p>`).join('')}`:'';
   const filtered=()=>{
     let list=D.skins.filter(s=>{
       if(skinState.hero!=='todos'&&s.hero!==skinState.hero)return false;
       if(skinState.q&&!norm(s.name+' '+s.heroName).includes(norm(skinState.q)))return false;
       const r=skinReturn(s);
-      if(skinState.filter==='voltando')return s.exclusive===0&&r&&(r-now)/86400000>=-31&&(r-now)/86400000<=75;
+      if(skinState.filter==='voltando')return s.exclusive===0&&r&&(r-now)/86400000>=0&&(r-now)/86400000<=75;
       if(skinState.filter==='na-loja')return s.exclusive===0&&r&&r<now;
       if(skinState.filter==='gold')return s.goldPass;
       if(skinState.filter==='nunca')return s.exclusive===1||s.exclusive===2;
@@ -459,7 +459,7 @@ function bindSkins(root){
       <div class="item"><img class="contain" src="${esc(s.imageUrl)}" alt="${esc(s.name)}" loading="lazy" onerror="this.remove()">
       <h3>${esc(s.name)}</h3><p>${esc(s.heroName)} · ${esc(s.launchMonth)}</p>
       ${s.goldPass?'<span class="badge gold">Gold Pass</span>':''}
-      ${s.exclusive===3?'<span class="badge green">Hall de Evolução — grátis para todos</span>':s.exclusive===1?'<span class="badge">Exclusiva — não volta</span>':s.exclusive===2?'<span class="badge blue">Sem volta anunciada</span>':'<span class="badge blue">Volta est. '+skinReturn(s).toLocaleDateString('pt-BR')+'</span>'}
+      ${s.exclusive===3?'<span class="badge green">Hall de Evolução — grátis para todos</span>':s.exclusive===1?'<span class="badge">Exclusiva — não volta</span>':s.exclusive===2?'<span class="badge blue">Sem volta anunciada</span>':skinReturn(s)<new Date()?'<span class="badge green">Já voltou — confira na loja</span>':'<span class="badge blue">Volta est. '+skinReturn(s).toLocaleDateString('pt-BR')+'</span>'}
       <button class="btn ghost skin-preview" data-name="${esc(s.name)}">👕 Ver grande</button></div>`).join('')||'<p>Nenhuma skin encontrada com esse filtro.</p>';
     root.querySelector('#skinMore').style.display=shown.length<list.length?'':'none';
     root.querySelectorAll('.skin-preview').forEach(b=>b.addEventListener('click',()=>{
@@ -467,8 +467,8 @@ function bindSkins(root){
       const modal=$('#modal');modal.hidden=false;
       modal.innerHTML=`<div class="box"><img src="${esc(s.imageUrl)}" alt="${esc(s.name)}" onerror="this.remove()">
       <h3>${esc(s.name)}</h3><p>${esc(s.heroName)} · lançamento ${esc(s.launchMonth)}${s.goldPass?' · Gold Pass':''}</p>
-      <p>${s.exclusive===3?'Grátis no Hall de Evolução, para todo mundo.':s.exclusive===0?'Volta estimada em '+skinReturn(s).toLocaleDateString('pt-BR')+' (regra de 1 ano, dia 15).':'Sem volta anunciada / exclusiva.'}</p>
-      ${s.exclusive===0?`<button class="btn skin-alarm" data-name="${esc(s.name)}" data-date="${s.estimatedReturnDate}">⏰ Alarmar a volta</button>`:''}
+      <p>${s.exclusive===3?'Grátis no Hall de Evolução, para todo mundo.':s.exclusive===0?(skinReturn(s)<new Date()?'Já voltou em '+skinReturn(s).toLocaleDateString('pt-BR')+' — confira na loja do jogo.':'Volta estimada em '+skinReturn(s).toLocaleDateString('pt-BR')+' (regra de 1 ano, dia 15).'):'Sem volta anunciada / exclusiva.'}</p>
+      ${s.exclusive===0&&skinReturn(s)>=new Date()?`<button class="btn skin-alarm" data-name="${esc(s.name)}" data-date="${s.estimatedReturnDate}">⏰ Alarmar a volta</button>`:''}
       <button class="btn sec" id="modalClose">Fechar</button></div>`;
       modal.querySelector('#modalClose').addEventListener('click',()=>{modal.hidden=true;modal.innerHTML=''});
       modal.addEventListener('click',e=>{if(e.target===modal){modal.hidden=true;modal.innerHTML=''}});
