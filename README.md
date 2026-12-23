@@ -1,4 +1,4 @@
-# Varredura da Vila (fã) — site público completo
+# Varredura da Vila — Clash of Clans (fã) — site público completo
 
 Material de fã, não oficial, da BR VIRTUAL 10. Sem afiliação ou endosso da Supercell.
 Clash of Clans, imagens, personagens e marcas são propriedade da Supercell Oy.

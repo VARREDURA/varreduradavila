@@ -71,7 +71,7 @@ function saveAlarm(a){
 function icsFor(a){
   const dt=new Date(a.when);const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const rule=a.repeat==='daily'?'RRULE:FREQ=DAILY':a.repeat==='weekly'?'RRULE:FREQ=WEEKLY':a.repeat==='monthly'?'RRULE:FREQ=MONTHLY':'';
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BR VIRTUAL 10//Varredura da Vila//PT','BEGIN:VEVENT','UID:'+a.id+'@varreduradavila','DTSTAMP:'+f(new Date()),'DTSTART:'+f(dt),'SUMMARY:⏰ '+a.title,rule,'DESCRIPTION:Alarme da Varredura da Vila (BR VIRTUAL 10) — material de fã.','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BR VIRTUAL 10//Varredura da Vila Clash of Clans//PT','BEGIN:VEVENT','UID:'+a.id+'@varreduradavila','DTSTAMP:'+f(new Date()),'DTSTART:'+f(dt),'SUMMARY:⏰ '+a.title,rule,'DESCRIPTION:Alarme da Varredura da Vila — Clash of Clans (BR VIRTUAL 10) — material de fã.','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const link=document.createElement('a');link.href=url;link.download='alarme-varredura.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
@@ -101,7 +101,7 @@ function checkAlarms(){
   for(const a of list){
     if(!a.fired&&a.when<=now){
       a.fired=true;changed=true;toast('⏰ '+a.title);
-      if('Notification' in window&&Notification.permission==='granted'&&store.get('cookies',null)==='accept'){try{new Notification('Varredura da Vila',{body:a.title})}catch(e){}}
+      if('Notification' in window&&Notification.permission==='granted'&&store.get('cookies',null)==='accept'){try{new Notification('Varredura da Vila — Clash of Clans',{body:a.title})}catch(e){}}
       sound('prata');
     }
   }
@@ -530,14 +530,14 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=13" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=14" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
   <div class="pix">${pix}</div>
   <p><strong>${esc(s.pixKeyNote)}.</strong></p>
   <button class="btn" id="copyPix">📋 Copiar chave Pix (e-mail)</button>
-  <a class="btn sec" href="mailto:${esc(s.pixKey)}?subject=${encodeURIComponent('Quero apoiar a Varredura da Vila')}&body=${encodeURIComponent('Olá! Apoiei a Varredura da Vila. Nome da minha vila: ')}">❤️ Quero apoiar</a>
+  <a class="btn sec" href="mailto:${esc(s.pixKey)}?subject=${encodeURIComponent('Quero apoiar a Varredura da Vila — Clash of Clans')}&body=${encodeURIComponent('Olá! Apoiei a Varredura da Vila — Clash of Clans. Nome da minha vila: ')}">❤️ Quero apoiar</a>
   <p id="pixMsg" aria-live="polite"></p>
   ${s.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</section>
   <section class="card"><h2>🏰 Vilas apoiadoras</h2>
@@ -557,7 +557,7 @@ function bindApoiar(root){
 views.sobre=()=>{
   const a=D.cat.about;const cookies=store.get('cookies',null);
   return `<section class="card"><h2>Sobre o aplicativo</h2>
-  <p>Varredura da Vila é o aplicativo de fã da <strong>BR VIRTUAL 10</strong> para Clash of Clans: varredura pelo JSON do jogo com dias e recursos para maximizar do CV1 ao CV19, troféus com sons e Mural Central, alarmes discretos, heróis por CV, ${D.layouts.length} layouts prontos com copiar código, ${D.skins.length} skins com volta estimada, vídeos de evolução e de ataque do canal @Bartolomeu_Paulo, calculadora de guerra, visita à vila do amigo pela tag e os jogos oficiais da Supercell.</p>
+  <p><strong>Varredura da Vila — Clash of Clans</strong> é o aplicativo de fã da <strong>BR VIRTUAL 10</strong> para Clash of Clans: varredura pelo JSON do jogo com dias e recursos para maximizar do CV1 ao CV19, troféus com sons e Mural Central, alarmes discretos, heróis por CV, ${D.layouts.length} layouts prontos com copiar código, ${D.skins.length} skins com volta estimada, vídeos de evolução e de ataque do canal @Bartolomeu_Paulo, calculadora de guerra, visita à vila do amigo pela tag e os jogos oficiais da Supercell.</p>
   <p><strong>Versão:</strong> ${esc(D.cat.app.version)}<br><strong>Produção:</strong> ${esc(a.production)}<br>
   <strong>Contato:</strong> <a href="mailto:${esc(a.contactEmail)}">${esc(a.contactEmail)}</a><br>${esc(a.evolutionTable)}</p>
   <p>${esc(a.safety)}</p>
@@ -611,8 +611,8 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=13'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=13'),loadJSON('data/gamedata.json')]);
+      loadJSON('data/layouts.json?v=14'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=14'),loadJSON('data/gamedata.json')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;

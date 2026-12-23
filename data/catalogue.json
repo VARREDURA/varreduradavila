@@ -533,7 +533,7 @@
   "catalogue": {
     "app": {
       "name": "Clash of Clans — Varredura da Vila",
-      "version": "v0.12.1 — 22/12/2026",
+      "version": "v0.13.0 — 23/12/2026",
       "gameBuild": "19.32.5 (27/11/2026)",
       "skinsUpdated": "21/12/2026",
       "maxTownHall": 19,
@@ -546,7 +546,7 @@
         18,
         19
       ],
-      "brandImageUrl": "assets/brecho-marca-op6.jpg?v=13",
+      "brandImageUrl": "assets/brecho-marca-op6.jpg?v=14",
       "brandImageAlt": "Marca oficial BR VIRTUAL 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante",
       "contactEmail": "contatobrechovirtual10@gmail.com",
       "credits": {

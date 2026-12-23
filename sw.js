@@ -1,5 +1,5 @@
-const CACHE='varredura-v13';
-const CORE=['./','index.html','style.css?v=13','app.js?v=13','manifest.webmanifest','assets/marca.png','data/layouts.json?v=13','data/skins.json','data/trophies.json','data/catalogue.json?v=13','data/gamedata.json'];
+const CACHE='varredura-v14';
+const CORE=['./','index.html','style.css?v=14','app.js?v=14','manifest.webmanifest','assets/marca.png','data/layouts.json?v=14','data/skins.json','data/trophies.json','data/catalogue.json?v=14','data/gamedata.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
