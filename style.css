@@ -12,7 +12,7 @@ h1{font-size:clamp(2rem,8vw,3.4rem);margin:.15em 0}
 .hero-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .hero-chip{background:var(--card);border:1px solid #ffffff2a;border-radius:14px;padding:8px 10px;color:var(--txt);cursor:pointer;font-weight:700;font-size:.82rem;max-width:31vw}
 .hero-chip img{width:54px;height:54px;object-fit:contain;display:block;margin:auto}
-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px;background:#04102ae8;backdrop-filter:blur(6px);scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#04102ae8;backdrop-filter:blur(6px);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:0 0 auto;background:var(--card);color:var(--txt);border:1px solid #ffffff2a;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;font-size:.95rem}
 nav button.on{background:var(--gold);color:#231a00}
