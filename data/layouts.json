@@ -1,0 +1,258 @@
+{
+  "total": 23,
+  "layouts": [
+    {
+      "id": "cv13-guerra-1",
+      "townHall": 13,
+      "type": "guerra",
+      "title": "Guerra anti 3 estrelas",
+      "description": "Torres Inferno e Disseminadores bem posicionados e Castelo do Clã no centro. Dica da fonte: 2 Golems de Gelo no Castelo.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH13%3AHV%3AAAAAAQAAAAKsYsuwuAO2gOXGjbnPFVyV",
+      "copyCode": "TH13%3AHV%3AAAAAAQAAAAKsYsuwuAO2gOXGjbnPFVyV",
+      "imageUrl": "assets/layouts/cv13-guerra-1.jpg",
+      "imageFile": "cv13-guerra-1.jpg"
+    },
+    {
+      "id": "cv13-guerra-2",
+      "townHall": 13,
+      "type": "guerra",
+      "title": "Anti Dragão Elétrico",
+      "description": "Defesas espaçadas para quebrar o dano em cadeia dos Dragões Elétricos e segurar o ataque aéreo.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH13%3AHV%3AAAAAAQAAAAKsYs7VIGGw9obl20wGu8AS",
+      "copyCode": "TH13%3AHV%3AAAAAAQAAAAKsYs7VIGGw9obl20wGu8AS",
+      "imageUrl": "assets/layouts/cv13-guerra-2.jpg",
+      "imageFile": "cv13-guerra-2.jpg"
+    },
+    {
+      "id": "cv13-farm-1",
+      "townHall": 13,
+      "type": "farm",
+      "title": "Farm — proteção de recursos",
+      "description": "Vila Principal focada em guardar Ouro, Elixir e Elixir Negro enquanto você evolui.",
+      "copyLink": "https://link.clashofclans.com/de?action=OpenLayout&id=TH13%3AHV%3AAAAAGQAAAAGMwikAtEcMZBm4AF65B-yY",
+      "copyCode": "TH13%3AHV%3AAAAAGQAAAAGMwikAtEcMZBm4AF65B-yY",
+      "imageUrl": "assets/layouts/cv13-farm-1.jpg",
+      "imageFile": "cv13-farm-1.jpg"
+    },
+    {
+      "id": "cv14-guerra-1",
+      "townHall": 14,
+      "type": "guerra",
+      "title": "Guerra de Clãs — defesa forte",
+      "description": "Funis estreitos controlam o caminho das tropas e mantêm o ataque exposto às defesas por mais tempo.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH14%3AWB%3AAAAAGgAAAALC1aGLVvhTcCVyQK8wabsx",
+      "copyCode": "TH14%3AWB%3AAAAAGgAAAALC1aGLVvhTcCVyQK8wabsx",
+      "imageUrl": "assets/layouts/cv14-guerra-1.jpg",
+      "imageFile": "cv14-guerra-1.jpg"
+    },
+    {
+      "id": "cv14-guerra-2",
+      "townHall": 14,
+      "type": "guerra",
+      "title": "Anti tudo para guerra",
+      "description": "Feito contra Poderosas Heras, Dragões Elétricos e ataques híbridos, com muros anti-funil.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH14%3AWB%3AAAAAGgAAAALC1e34aUnKDj3WqpVAmVq9",
+      "copyCode": "TH14%3AWB%3AAAAAGgAAAALC1e34aUnKDj3WqpVAmVq9",
+      "imageUrl": "assets/layouts/cv14-guerra-2.jpg",
+      "imageFile": "cv14-guerra-2.jpg"
+    },
+    {
+      "id": "cv14-farm-1",
+      "townHall": 14,
+      "type": "farm",
+      "title": "Farm — proteção de recursos",
+      "description": "Layout de Vila Principal para proteger os depósitos no dia a dia de farm.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH14%3AHV%3AAAAARQAAAAGSMcluuRozbf2vs_tY2Oqk",
+      "copyCode": "TH14%3AHV%3AAAAARQAAAAGSMcluuRozbf2vs_tY2Oqk",
+      "imageUrl": "assets/layouts/cv14-farm-1.jpg",
+      "imageFile": "cv14-farm-1.jpg"
+    },
+    {
+      "id": "cv15-guerra-1",
+      "townHall": 15,
+      "type": "guerra",
+      "title": "Guerra anti 3 estrelas (2x Fúria)",
+      "description": "A Torre de Fúria fortalece o Monólito, o Duque Dragão e a Campeã Real. Dica da fonte: Superdragão no Castelo do Clã.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH15%3AWB%3AAAAAKQAAAAKmAiaLpqjh1HHR89AQHrPZ",
+      "copyCode": "TH15%3AWB%3AAAAAKQAAAAKmAiaLpqjh1HHR89AQHrPZ",
+      "imageUrl": "assets/layouts/cv15-guerra-1.jpg",
+      "imageFile": "cv15-guerra-1.jpg"
+    },
+    {
+      "id": "cv15-guerra-2",
+      "townHall": 15,
+      "type": "guerra",
+      "title": "CWL anti Caminhada da Campeã",
+      "description": "Pensado para a Liga de Guerra contra quem depende de caminhada de herói para abrir a vila.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH15%3AWB%3AAAAAKQAAAAKmAzaqR1YhHPijnwJ2lqAx",
+      "copyCode": "TH15%3AWB%3AAAAAKQAAAAKmAzaqR1YhHPijnwJ2lqAx",
+      "imageUrl": "assets/layouts/cv15-guerra-2.jpg",
+      "imageFile": "cv15-guerra-2.jpg"
+    },
+    {
+      "id": "cv15-farm-1",
+      "townHall": 15,
+      "type": "farm",
+      "title": "Farm — proteção de recursos",
+      "description": "Layout de Vila Principal para guardar recursos enquanto as defesas evoluem.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH15%3AHV%3AAAAAKQAAAAKqJyVZ6TS6TYS4F69inEHN",
+      "copyCode": "TH15%3AHV%3AAAAAKQAAAAKqJyVZ6TS6TYS4F69inEHN",
+      "imageUrl": "assets/layouts/cv15-farm-1.jpg",
+      "imageFile": "cv15-farm-1.jpg"
+    },
+    {
+      "id": "cv16-guerra-1",
+      "townHall": 16,
+      "type": "guerra",
+      "title": "Guerra — 2x Veneno e zonas mortas",
+      "description": "Zonas mortas ao redor do Centro de Vila quebram o caminho direto e as Torres de Veneno enfraquecem os heróis.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH16%3AWB%3AAAAAGAAAAALA1ThjrgWNJYQ3QtwGCE2J",
+      "copyCode": "TH16%3AWB%3AAAAAGAAAAALA1ThjrgWNJYQ3QtwGCE2J",
+      "imageUrl": "assets/layouts/cv16-guerra-1.jpg",
+      "imageFile": "cv16-guerra-1.jpg"
+    },
+    {
+      "id": "cv16-guerra-2",
+      "townHall": 16,
+      "type": "guerra",
+      "title": "Guerra anti 2 estrelas",
+      "description": "Monólito protegendo o Centro de Vila e Torre de Invisibilidade escondendo o núcleo. Dica da fonte: Superservos no Castelo.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH16%3AWB%3AAAAAGAAAAALA1Tu2BJOjPm3gNrCfQ1E4",
+      "copyCode": "TH16%3AWB%3AAAAAGAAAAALA1Tu2BJOjPm3gNrCfQ1E4",
+      "imageUrl": "assets/layouts/cv16-guerra-2.jpg",
+      "imageFile": "cv16-guerra-2.jpg"
+    },
+    {
+      "id": "cv16-farm-1",
+      "townHall": 16,
+      "type": "farm",
+      "title": "Farm anti 2 estrelas (2x Veneno)",
+      "description": "Proteção de Elixir Negro com duas Torres de Veneno, para segurar saque e estrela.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH16%3AHV%3AAAAAGAAAAAKykjH8kjq5QA0itwllpao_",
+      "copyCode": "TH16%3AHV%3AAAAAGAAAAAKykjH8kjq5QA0itwllpao_",
+      "imageUrl": "assets/layouts/cv16-farm-1.jpg",
+      "imageFile": "cv16-farm-1.jpg"
+    },
+    {
+      "id": "cv16-farm-2",
+      "townHall": 16,
+      "type": "farm",
+      "title": "Farm anti Goblin Ardiloso",
+      "description": "Proteção total de recursos: atrai as tropas para compartimentos externos e atrasa o saque.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH16%3AHV%3AAAAAGAAAAAKyqaQzD9Wxbl9T1bBtCbf3",
+      "copyCode": "TH16%3AHV%3AAAAAGAAAAAKyqaQzD9Wxbl9T1bBtCbf3",
+      "imageUrl": "assets/layouts/cv16-farm-2.jpg",
+      "imageFile": "cv16-farm-2.jpg"
+    },
+    {
+      "id": "cv17-guerra-1",
+      "townHall": 17,
+      "type": "guerra",
+      "title": "Guerra anti tudo — Lança-bolos",
+      "description": "O Lança-bolos pune tropa agrupada com dano em área, defendendo terrestre e aéreo.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH17%3AWB%3AAAAAGAAAAAK-vkMQBoHW_0buKGwMYYKD",
+      "copyCode": "TH17%3AWB%3AAAAAGAAAAAK-vkMQBoHW_0buKGwMYYKD",
+      "imageUrl": "assets/layouts/cv17-guerra-1.jpg",
+      "imageFile": "cv17-guerra-1.jpg"
+    },
+    {
+      "id": "cv17-guerra-2",
+      "townHall": 17,
+      "type": "guerra",
+      "title": "Guerra anti Golem Meteórico",
+      "description": "Vários compartimentos atrasam os Golems Meteóricos sob dano constante até o Centro de Vila.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH17%3AWB%3AAAAAGAAAAAK-vks5oBboTa7hozS4wLd6",
+      "copyCode": "TH17%3AWB%3AAAAAGAAAAAK-vks5oBboTa7hozS4wLd6",
+      "imageUrl": "assets/layouts/cv17-guerra-2.jpg",
+      "imageFile": "cv17-guerra-2.jpg"
+    },
+    {
+      "id": "cv17-farm-1",
+      "townHall": 17,
+      "type": "farm",
+      "title": "Farm híbrido — Elixir Negro protegido",
+      "description": "Protege o Elixir Negro e dificulta o saque de Ouro e Elixir na Vila Principal.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH17%3AHV%3AAAAAGAAAAAKzNL611u_pnCOi-fJ7TiN_",
+      "copyCode": "TH17%3AHV%3AAAAAGAAAAAKzNL611u_pnCOi-fJ7TiN_",
+      "imageUrl": "assets/layouts/cv17-farm-1.jpg",
+      "imageFile": "cv17-farm-1.jpg"
+    },
+    {
+      "id": "cv17-farm-2",
+      "townHall": 17,
+      "type": "farm",
+      "title": "Farm anti aéreo — depósitos no centro",
+      "description": "Depósitos ao redor do Centro de Vila e Defesas Aéreas cobrindo os recursos mais valiosos.",
+      "copyLink": "https://link.clashofclans.com/en?action=OpenLayout&id=TH17%3AHV%3AAAAAGAAAAAKzNSDQO6mrEexnWwLh6F7y",
+      "copyCode": "TH17%3AHV%3AAAAAGAAAAAKzNSDQO6mrEexnWwLh6F7y",
+      "imageUrl": "assets/layouts/cv17-farm-2.jpg",
+      "imageFile": "cv17-farm-2.jpg"
+    },
+    {
+      "id": "cv18-guerra-1",
+      "townHall": 18,
+      "type": "guerra",
+      "title": "Guerra anti 2 estrelas — heróis nas entradas",
+      "description": "Rei e Duque de um lado, Rainha e Campeã do outro, protegendo Infernos, Disseminadores e X-Bestas.",
+      "copyLink": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH18%3AWB%3AAAAARQAAAAJPxPsGYjO2h85K_bNFQl17",
+      "copyCode": "TH18%3AWB%3AAAAARQAAAAJPxPsGYjO2h85K_bNFQl17",
+      "imageUrl": "assets/layouts/cv18-guerra-1.jpg",
+      "imageFile": "cv18-guerra-1.jpg"
+    },
+    {
+      "id": "cv18-guerra-2",
+      "townHall": 18,
+      "type": "guerra",
+      "title": "Anti 3 estrelas — zona morta em V",
+      "description": "Zonas mortas em V desviam as tropas da Torre Vingativa para as construções externas.",
+      "copyLink": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH18%3AWB%3AAAAAMwAAAAKSiJhV8MkkZdx1JakRGAIp",
+      "copyCode": "TH18%3AWB%3AAAAAMwAAAAKSiJhV8MkkZdx1JakRGAIp",
+      "imageUrl": "assets/layouts/cv18-guerra-2.jpg",
+      "imageFile": "cv18-guerra-2.jpg"
+    },
+    {
+      "id": "cv18-farm-1",
+      "townHall": 18,
+      "type": "farm",
+      "title": "Farm anti tudo — recursos protegidos",
+      "description": "Defesa de farm para proteger Ouro e Elixir e dificultar as 3 estrelas na Vila Principal.",
+      "copyLink": "https://link.clashofclans.com/jp/?action=OpenLayout&id=TH18%3AWB%3AAAAAFgAAAAKzWE6J7hngmRQwU_vrOnTG",
+      "copyCode": "TH18%3AWB%3AAAAAFgAAAAKzWE6J7hngmRQwU_vrOnTG",
+      "imageUrl": "assets/layouts/cv18-farm-1.jpg",
+      "imageFile": "cv18-farm-1.jpg"
+    },
+    {
+      "id": "cv18-farm-2",
+      "townHall": 18,
+      "type": "farm",
+      "title": "Farm anti Goblin Ardiloso",
+      "description": "Depósitos de Ouro e Elixir mais protegidos no centro, contra saque rápido de Goblin Ardiloso.",
+      "copyLink": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH18%3AWB%3AAAAAHAAAAAKvcwR0rP3JaLgIb1SwpiGa",
+      "copyCode": "TH18%3AWB%3AAAAAHAAAAAKvcwR0rP3JaLgIb1SwpiGa",
+      "imageUrl": "assets/layouts/cv18-farm-2.jpg",
+      "imageFile": "cv18-farm-2.jpg"
+    },
+    {
+      "id": "cv19-guerra-1",
+      "townHall": 19,
+      "type": "guerra",
+      "title": "Guerra — Torres Espinhosas e Santuário",
+      "description": "Torres Espinhosas nas laterais e Santuário dos Guardiões no centro empurrando as tropas das defesas principais.",
+      "copyLink": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH19%3AWB%3AAAAAEwAAAALb0fMgC_AJwJNvCWw0gQP5",
+      "copyCode": "TH19%3AWB%3AAAAAEwAAAALb0fMgC_AJwJNvCWw0gQP5",
+      "imageUrl": "assets/layouts/cv19-guerra-1.jpg",
+      "imageFile": "cv19-guerra-1.jpg"
+    },
+    {
+      "id": "cv19-guerra-2",
+      "townHall": 19,
+      "type": "guerra",
+      "title": "Guerra anti Ciclope — Torres Pirotécnicas",
+      "description": "Zona vazia ao redor do Centro de Vila faz os Ciclopes contornarem, sob fogo das Torres Pirotécnicas com Fúria.",
+      "copyLink": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH19%3AWB%3AAAAAEQAAAALnGcvjJpeO4EwEgPjez0hy",
+      "copyCode": "TH19%3AWB%3AAAAAEQAAAALnGcvjJpeO4EwEgPjez0hy",
+      "imageUrl": "assets/layouts/cv19-guerra-2.jpg",
+      "imageFile": "cv19-guerra-2.jpg"
+    }
+  ]
+}

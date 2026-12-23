@@ -1,0 +1,968 @@
+{
+  "counts": {
+    "layouts": 23,
+    "skins": 289,
+    "trophies": 40,
+    "tabs": 11,
+    "heroes": 6
+  },
+  "heroes": [
+    {
+      "code": "BK",
+      "name": "Rei Bárbaro",
+      "nameEn": "Barbarian King",
+      "color": "#ffd23f",
+      "imageUrl": "assets/hero-king.webp",
+      "imageFile": "hero-king.webp",
+      "unlockTownHall": 4,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 1
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 1
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 1
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 10
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 20
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 30
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 40
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 50
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 65
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 75
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 85
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 90
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 95
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 100
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 110
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 115
+        }
+      ]
+    },
+    {
+      "code": "AQ",
+      "name": "Rainha Arqueira",
+      "nameEn": "Archer Queen",
+      "color": "#e879f9",
+      "imageUrl": "assets/hero-queen.webp",
+      "imageFile": "hero-queen.webp",
+      "unlockTownHall": 8,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 10
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 30
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 40
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 50
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 65
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 75
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 85
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 90
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 95
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 100
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 110
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 115
+        }
+      ]
+    },
+    {
+      "code": "MP",
+      "name": "Príncipe Servo",
+      "nameEn": "Minion Prince",
+      "color": "#22d3ee",
+      "imageUrl": "assets/hero-minion.webp",
+      "imageFile": "hero-minion.webp",
+      "unlockTownHall": 9,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 10
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 20
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 30
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 40
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 50
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 60
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 70
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 80
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 90
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 95
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 100
+        }
+      ]
+    },
+    {
+      "code": "GW",
+      "name": "Grande Guardião",
+      "nameEn": "Grand Warden",
+      "color": "#a78bfa",
+      "imageUrl": "assets/hero-warden.webp",
+      "imageFile": "hero-warden.webp",
+      "unlockTownHall": 11,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 20
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 40
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 50
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 60
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 65
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 70
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 75
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 85
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 90
+        }
+      ]
+    },
+    {
+      "code": "RC",
+      "name": "Campeã Real",
+      "nameEn": "Royal Champion",
+      "color": "#2ee6a8",
+      "imageUrl": "assets/hero-champion.webp",
+      "imageFile": "hero-champion.webp",
+      "unlockTownHall": 13,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 25
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 30
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 40
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 45
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 50
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 55
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 60
+        }
+      ]
+    },
+    {
+      "code": "DD",
+      "name": "Duque Dragão",
+      "nameEn": "Dragon Duke",
+      "color": "#ff2e88",
+      "imageUrl": "assets/hero-duke.webp",
+      "imageFile": "hero-duke.webp",
+      "unlockTownHall": 15,
+      "maxLevelByTownHall": [
+        {
+          "townHall": 1,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 2,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 3,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 4,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 5,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 6,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 7,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 8,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 9,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 10,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 11,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 12,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 13,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 14,
+          "maxLevel": 0
+        },
+        {
+          "townHall": 15,
+          "maxLevel": 10
+        },
+        {
+          "townHall": 16,
+          "maxLevel": 15
+        },
+        {
+          "townHall": 17,
+          "maxLevel": 20
+        },
+        {
+          "townHall": 18,
+          "maxLevel": 25
+        },
+        {
+          "townHall": 19,
+          "maxLevel": 30
+        }
+      ]
+    }
+  ],
+  "catalogue": {
+    "app": {
+      "name": "Clash of Clans — Varredura da Vila",
+      "version": "v0.12.1 — 22/12/2026",
+      "gameBuild": "19.32.5 (27/11/2026)",
+      "skinsUpdated": "21/12/2026",
+      "maxTownHall": 19,
+      "layoutTownHalls": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "brandImageUrl": "assets/brecho-marca-op6.jpg",
+      "brandImageAlt": "Marca oficial Brechó Virtual 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante",
+      "contactEmail": "contatobrechovirtual10@gmail.com",
+      "credits": {
+        "brecho": "© 2026 Brechó Virtual 10 — produção do aplicativo. Todos os direitos reservados.",
+        "supercell": "Clash of Clans, imagens, personagens e marcas são propriedade da Supercell Oy. Material de fã, não oficial, sem afiliação/endosso. Agradecemos à Supercell pelas imagens."
+      }
+    },
+    "tabs": [
+      {
+        "key": "varredura",
+        "label": "Varredura"
+      },
+      {
+        "key": "trofeus",
+        "label": "🏆 Troféus"
+      },
+      {
+        "key": "alarmes",
+        "label": "⏰ Alarmes"
+      },
+      {
+        "key": "herois",
+        "label": "Heróis"
+      },
+      {
+        "key": "vila",
+        "label": "Layouts"
+      },
+      {
+        "key": "skins",
+        "label": "Skins"
+      },
+      {
+        "key": "evolucao",
+        "label": "Evolução dos CVs"
+      },
+      {
+        "key": "alem",
+        "label": "Além do jogo"
+      },
+      {
+        "key": "jogos",
+        "label": "Jogos da Supercell"
+      },
+      {
+        "key": "apoiar",
+        "label": "❤️ Apoiar"
+      },
+      {
+        "key": "sobre",
+        "label": "Sobre"
+      }
+    ],
+    "layoutEditor": {
+      "locked": true,
+      "badge": "Em desenvolvimento futuro",
+      "title": "Montar meu próprio layout",
+      "text": "Essa parte ainda está em desenvolvimento e não dá para mexer por enquanto. Enquanto isso, use os layouts prontos acima: é só copiar o código e abrir no jogo.",
+      "icon": "🔒"
+    },
+    "attackVideos": [
+      {
+        "townHall": 13,
+        "title": "A estratégia de CV 13/14 que a Supercell não quer que você descubra",
+        "url": "https://www.youtube.com/watch?v=WsSeaw31OXw",
+        "youtubeId": "WsSeaw31OXw",
+        "imageUrl": "assets/ataque-cv13.jpg"
+      },
+      {
+        "townHall": 14,
+        "title": "A estratégia de CV 13/14 que a Supercell não quer que você descubra",
+        "url": "https://www.youtube.com/watch?v=WsSeaw31OXw",
+        "youtubeId": "WsSeaw31OXw",
+        "imageUrl": "assets/ataque-cv13.jpg"
+      },
+      {
+        "townHall": 15,
+        "title": "Como fechar 3 estrelas fácil no CV 15 — estratégia insana de ataque",
+        "url": "https://www.youtube.com/watch?v=h_y7FM604Dk",
+        "youtubeId": "h_y7FM604Dk",
+        "imageUrl": "assets/ataque-cv15.jpg"
+      },
+      {
+        "townHall": 16,
+        "title": "Super Yetis CV 16 — ataques testados que estão destruindo tudo",
+        "url": "https://www.youtube.com/watch?v=w1J3THfyMt0",
+        "youtubeId": "w1J3THfyMt0",
+        "imageUrl": "assets/ataque-cv16.jpg"
+      },
+      {
+        "townHall": 17,
+        "title": "Domine o ataque de Ciclopes no CV 17 — PT fácil",
+        "url": "https://www.youtube.com/watch?v=hnR4uYjKiBI",
+        "youtubeId": "hnR4uYjKiBI",
+        "imageUrl": "assets/ataque-cv17.jpg"
+      },
+      {
+        "townHall": 18,
+        "title": "Esse ataque está destruindo tudo no CV 18 e CV 19",
+        "url": "https://www.youtube.com/watch?v=8ZGySO89ks8",
+        "youtubeId": "8ZGySO89ks8",
+        "imageUrl": "assets/ataque-cv18.jpg"
+      },
+      {
+        "townHall": 19,
+        "title": "Esse ataque está destruindo tudo no CV 18 e CV 19",
+        "url": "https://www.youtube.com/watch?v=8ZGySO89ks8",
+        "youtubeId": "8ZGySO89ks8",
+        "imageUrl": "assets/ataque-cv18.jpg"
+      }
+    ],
+    "evolutionVideos": {
+      "kicker": "subiu de CV? começa por aqui",
+      "title": "Evolução dos CVs",
+      "intro": "Os vídeos do Bartolomeu para evoluir cada Centro de Vila do jeito certo — começando bem no CV15, em destaque. Toque e assiste aqui mesmo, sem sair do aplicativo.",
+      "channelSearchUrl": "https://www.youtube.com/@Bartolomeu_Paulo/search?query=Clash%20CV",
+      "featured": {
+        "youtubeId": "1IpXwwkG57s",
+        "title": "O segredo da evolução CV15 em 2027 — como ficar maximizado rápido e ir bem na liga",
+        "url": "https://www.youtube.com/watch?v=1IpXwwkG57s",
+        "imageUrl": "assets/evolucao-cv15.jpg",
+        "duration": "35:34",
+        "badge": "Começando bem no CV15",
+        "blurb": "O vídeo completo para quem acabou de chegar no CV15: o que evoluir primeiro, como maximizar rápido e já entrar bem na liga. São 35 minutos que economizam meses de vila torta — pega um café e assiste até o fim."
+      },
+      "extra": {
+        "youtubeId": "lFtMut_ti4I",
+        "title": "CV16 imatável! 2 estratégias de ataque que estão detonando tudo",
+        "url": "https://www.youtube.com/watch?v=lFtMut_ti4I",
+        "imageUrl": "assets/ataque-cv16-imatavel.jpg",
+        "duration": "28:29",
+        "badge": "CV16 · ataque",
+        "blurb": "Subiu para o CV16? Duas estratégias testadas para continuar fechando 3 estrelas enquanto a vila evolui."
+      }
+    },
+    "relatedVideos": {
+      "kicker": "o jogo é pausa, não esconderijo",
+      "title": "Além do jogo",
+      "intro": "Vídeos do Bartolomeu relacionados ao Clash of Clans — e à vida fora da tela. Começando pelo motivacional, em destaque. Toque e assiste aqui mesmo.",
+      "channelUrl": "https://www.youtube.com/@Bartolomeu_Paulo",
+      "featured": {
+        "youtubeId": "zZh9mAztnZg",
+        "title": "A armadilha invisível dos jogos: o que ninguém vê enquanto você joga!",
+        "url": "https://www.youtube.com/watch?v=zZh9mAztnZg",
+        "imageUrl": "assets/alem-armadilha.jpg",
+        "duration": "14:25",
+        "badge": "Motivacional",
+        "blurb": "Você passa horas fortalecendo uma vila que não existe enquanto deixa a sua própria vida sem defesa? Uma conversa sincera sobre a armadilha silenciosa do vício em jogos — e sobre quem está no comando da sua história: você ou a tela."
+      },
+      "videos": [
+        {
+          "youtubeId": "aDc5FYMx2O8",
+          "title": "Não é sobre Clash of Clans! Uma mensagem de vida para quem precisa de ajuda hoje",
+          "url": "https://www.youtube.com/watch?v=aDc5FYMx2O8",
+          "imageUrl": "assets/alem-mensagem.jpg",
+          "duration": "23:26",
+          "badge": "Mensagem de vida",
+          "blurb": "Para o dia em que o jogo é só o fundo da tela e a batalha de verdade é outra."
+        },
+        {
+          "youtubeId": "H_rObZCi2j4",
+          "title": "Vazou o calendário novembro 2026! Todas as skins Titãs e cenários do Clash of Clans",
+          "url": "https://www.youtube.com/watch?v=H_rObZCi2j4",
+          "imageUrl": "assets/alem-skins.jpg",
+          "duration": "9:52",
+          "badge": "Skins",
+          "blurb": "As skins que vêm aí — combina com a aba Skins aqui do aplicativo."
+        },
+        {
+          "youtubeId": "LLmnCOMapvk",
+          "title": "Erros bizarros no Clash! Os ataques mais bisonhos que custaram guerras e ligas",
+          "url": "https://www.youtube.com/watch?v=LLmnCOMapvk",
+          "imageUrl": "assets/alem-erros.jpg",
+          "duration": "9:57",
+          "badge": "Resenha",
+          "blurb": "Para rir dos outros e nunca repetir na sua guerra."
+        },
+        {
+          "youtubeId": "P0rmheMq0ug",
+          "title": "O exército mais forte do momento? Testando o ataque Cíclope!",
+          "url": "https://www.youtube.com/watch?v=P0rmheMq0ug",
+          "imageUrl": "assets/alem-ciclope.jpg",
+          "duration": "10:02",
+          "badge": "Teste de exército",
+          "blurb": "O Bartolomeu testando na prática se o Cíclope é tudo isso mesmo."
+        }
+      ]
+    },
+    "supercellGames": {
+      "featured": {
+        "name": "Clash of Clans",
+        "tagline": "O jogo desta varredura: construa a vila, treine tropas, entre para um clã e vá à guerra — do CV1 ao CV19.",
+        "color": "#ff2e88",
+        "appStore": "https://apps.apple.com/br/app/clash-of-clans/id529479190",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans&gl=br"
+      },
+      "games": [
+        {
+          "name": "Clash Royale",
+          "tagline": "Duelos de cartas em tempo real: monte o deck e derrube as torres do rival.",
+          "color": "#22d3ee",
+          "appStore": "https://apps.apple.com/br/app/clash-royale/id1053012308",
+          "googlePlay": "https://play.google.com/store/apps/details?id=com.supercell.clashroyale&hl=pt_BR"
+        },
+        {
+          "name": "Brawl Stars",
+          "tagline": "Batalhas 3x3 e Battle Royale rápidas, feitas para o celular.",
+          "color": "#ffd23f",
+          "appStore": "https://apps.apple.com/br/app/brawl-stars/id1229016807?l=en-GB",
+          "googlePlay": "https://play.google.com/store/apps/details/Brawl+Stars?id=com.supercell.brawlstars&hl=pt_BR"
+        },
+        {
+          "name": "Hay Day",
+          "tagline": "A fazenda tranquila da Supercell: plante, crie animais e explore o vale.",
+          "color": "#2ee6a8",
+          "appStore": "https://apps.apple.com/br/app/hay-day/id506627515",
+          "googlePlay": "https://play.google.com/store/apps/details?id=com.supercell.hayday&hl=pt_BR"
+        },
+        {
+          "name": "Boom Beach",
+          "tagline": "Estratégia militar numa ilha tropical: monte a base e liberte o arquipélago.",
+          "color": "#38bdf8",
+          "appStore": "https://apps.apple.com/br/app/boom-beach/id672150402",
+          "googlePlay": "https://play.google.com/store/apps/details/Boom_Beach?id=com.supercell.boombeach&hl=pt_BR"
+        },
+        {
+          "name": "mo.co",
+          "tagline": "RPG de ação online: cace monstros em mundos paralelos com os amigos.",
+          "color": "#e879f9",
+          "appStore": "https://apps.apple.com/us/app/mo-co/id6474323148?l=pt-BR",
+          "googlePlay": "https://play.google.com/store/apps/details?id=com.supercell.moco&hl=en_NZ"
+        }
+      ]
+    },
+    "support": {
+      "kicker": "estilo Kickstarter + Patreon, do nosso jeito",
+      "title": "Apoie a Vila",
+      "intro": "O aplicativo é e continua 100% gratuito. Quem ajuda o canal e o site a crescer entra para o mural de apoiadores com o nome da vila — e desbloqueia um troféu de ouro.",
+      "pixKey": "contatobrechovirtual10@gmail.com",
+      "pixKeyNote": "Atenção: no final é o número 10",
+      "minimumBrl": 5,
+      "minimumText": "O apoio é a partir de R$ 5 — esse é o valor mínimo, e daí para cima você escolhe quanto quer e em qual nível entra, sem pressão nenhuma. Assim que você apoiar, a gente identifica o seu e-mail e entra em contato para agradecer, registrar o nome da sua vila no mural e combinar a ajuda.",
+      "milestones": [
+        1,
+        10,
+        25,
+        50,
+        100,
+        250
+      ],
+      "tiers": [
+        {
+          "tier": "apoiador",
+          "icon": "❤️",
+          "name": "Apoiador",
+          "description": "O nome da sua vila entra na lista de apoiadores e você desbloqueia o troféu de ouro Coração da Vila."
+        },
+        {
+          "tier": "guardiao",
+          "icon": "🛡️",
+          "name": "Guardião da Vila",
+          "description": "Tudo do Apoiador, com o nome da vila em destaque dourado no mural de quem segura o projeto de pé."
+        },
+        {
+          "tier": "lenda",
+          "icon": "👑",
+          "name": "Lenda do Clash",
+          "description": "O topo do mural: selo de lenda ao lado do nome da vila, para quem ajuda forte o canal e o site a crescer."
+        }
+      ],
+      "helpTitle": "Ajuda grátis na sua vila",
+      "helpText": "Quem apoia recebe ajuda grátis de ataque e defesa: varredura e apontamentos na própria vila, o que melhorar na defesa, onde sua vila está fraca e como atacar melhor no seu CV. Tudo pelo WhatsApp: assim que você apoiar, a gente identifica o seu e-mail, entra em contato para combinar, e a ajuda acontece na conversa, direto com o Bartolomeu, 1x por mês enquanto o apoio estiver ativo.",
+      "notes": [
+        "A ajuda é orientação de ataque e defesa pelo WhatsApp — sem item, sem recurso e sem ligação com a Supercell.",
+        "O nome da vila só entra no mural com a sua permissão — e sai quando você pedir."
+      ],
+      "supercellStoreUrl": "https://store.supercell.com/pt?hl=pt-BR",
+      "supercellStoreHelpUrl": "https://support.supercell.com/supercell-store/pt/articles/what-is-the-supercell-store-4.html"
+    },
+    "about": {
+      "production": "Brechó Virtual 10",
+      "contactEmail": "contatobrechovirtual10@gmail.com",
+      "evolutionTable": "Tabela de evolução: jogo 19.32.5 (27/11/2026), cobrindo até o CV19, a partir de dados públicos da comunidade (Goblins Farm, CC BY 4.0).",
+      "safety": "Este aplicativo nunca pede login, senha ou código da sua conta. A varredura usa apenas o JSON que o próprio jogo exporta, e as estimativas assumem filas sempre ocupadas, sem poções, passe dourado ou ajudantes — por isso são estimativas, não promessas."
+    },
+    "scan": {
+      "costLabels": {
+        "gold": "Ouro",
+        "elixir": "Elixir",
+        "dark": "Elixir Negro",
+        "gems": "Gemas",
+        "shiny": "Minério Brilhante",
+        "glowy": "Minério Reluzente",
+        "starry": "Minério Estrelado"
+      },
+      "categoryLabels": {
+        "construcoes": "Construções e defesas",
+        "muros": "Muros",
+        "armadilhas": "Armadilhas",
+        "herois": "Heróis",
+        "guardioes": "Guardiões",
+        "laboratorio": "Laboratório (tropas, feitiços e cerco)",
+        "pets": "Pets",
+        "equipamentos": "Equipamentos de herói"
+      }
+    },
+    "alarms": {
+      "kinds": [
+        {
+          "key": "construtor",
+          "label": "Construtor liberando",
+          "icon": "🔨"
+        },
+        {
+          "key": "laboratorio",
+          "label": "Laboratório",
+          "icon": "🧪"
+        },
+        {
+          "key": "heroi",
+          "label": "Herói",
+          "icon": "👑"
+        },
+        {
+          "key": "guerra",
+          "label": "Guerra",
+          "icon": "⚔️"
+        },
+        {
+          "key": "skin",
+          "label": "Skin voltando",
+          "icon": "👕"
+        },
+        {
+          "key": "outro",
+          "label": "Outro",
+          "icon": "⏰"
+        }
+      ],
+      "repeats": [
+        {
+          "key": "none",
+          "label": "Só uma vez"
+        },
+        {
+          "key": "daily",
+          "label": "Todo dia"
+        },
+        {
+          "key": "weekly",
+          "label": "Toda semana"
+        },
+        {
+          "key": "monthly",
+          "label": "Todo mês"
+        }
+      ],
+      "maxAlarms": 60
+    },
+    "skinsMeta": {
+      "returnRule": "Volta estimada: 1 ano depois do lançamento, no dia 15 daquele mês.",
+      "exclusiveLegend": {
+        "0": "volta pela regra de 1 ano/dia 15 (estimativa)",
+        "1": "exclusiva que nunca volta",
+        "2": "sem volta anunciada",
+        "3": "Hall de Evolução, grátis para todos (Majestic dos 6 heróis)"
+      },
+      "filters": [
+        {
+          "key": "todas",
+          "label": "Todas"
+        },
+        {
+          "key": "voltando",
+          "label": "Voltando em breve"
+        },
+        {
+          "key": "na-loja",
+          "label": "Já voltaram"
+        },
+        {
+          "key": "gold",
+          "label": "Gold Pass"
+        },
+        {
+          "key": "nunca",
+          "label": "Não voltam / sem anúncio"
+        }
+      ]
+    },
+    "trophiesMeta": {
+      "tierLabels": {
+        "bronze": "Bronze",
+        "prata": "Prata",
+        "ouro": "Ouro",
+        "platina": "Platina"
+      },
+      "tierPoints": {
+        "bronze": 15,
+        "prata": 30,
+        "ouro": 90,
+        "platina": 300
+      },
+      "levelThresholds": [
+        0,
+        60,
+        150,
+        300,
+        500,
+        800,
+        1200,
+        1700,
+        2400,
+        3300,
+        4500
+      ]
+    }
+  }
+}
