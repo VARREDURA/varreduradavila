@@ -546,11 +546,11 @@
         18,
         19
       ],
-      "brandImageUrl": "assets/brecho-marca-op6.jpg",
-      "brandImageAlt": "Marca oficial Brechó Virtual 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante",
+      "brandImageUrl": "assets/brecho-marca-op6.jpg?v=11",
+      "brandImageAlt": "Marca oficial BR VIRTUAL 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante",
       "contactEmail": "contatobrechovirtual10@gmail.com",
       "credits": {
-        "brecho": "© 2026 Brechó Virtual 10 — produção do aplicativo. Todos os direitos reservados.",
+        "brecho": "© 2026 BR VIRTUAL 10 — produção do aplicativo. Todos os direitos reservados.",
         "supercell": "Clash of Clans, imagens, personagens e marcas são propriedade da Supercell Oy. Material de fã, não oficial, sem afiliação/endosso. Agradecemos à Supercell pelas imagens."
       }
     },
@@ -827,7 +827,7 @@
       "supercellStoreHelpUrl": "https://support.supercell.com/supercell-store/pt/articles/what-is-the-supercell-store-4.html"
     },
     "about": {
-      "production": "Brechó Virtual 10",
+      "production": "BR VIRTUAL 10",
       "contactEmail": "contatobrechovirtual10@gmail.com",
       "evolutionTable": "Tabela de evolução: jogo 19.32.5 (27/11/2026), cobrindo até o CV19, a partir de dados públicos da comunidade (Goblins Farm, CC BY 4.0).",
       "safety": "Este aplicativo nunca pede login, senha ou código da sua conta. A varredura usa apenas o JSON que o próprio jogo exporta, e as estimativas assumem filas sempre ocupadas, sem poções, passe dourado ou ajudantes — por isso são estimativas, não promessas."

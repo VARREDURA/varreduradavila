@@ -71,7 +71,7 @@ function saveAlarm(a){
 function icsFor(a){
   const dt=new Date(a.when);const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const rule=a.repeat==='daily'?'RRULE:FREQ=DAILY':a.repeat==='weekly'?'RRULE:FREQ=WEEKLY':a.repeat==='monthly'?'RRULE:FREQ=MONTHLY':'';
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Brecho Virtual 10//Varredura da Vila//PT','BEGIN:VEVENT','UID:'+a.id+'@varreduradavila','DTSTAMP:'+f(new Date()),'DTSTART:'+f(dt),'SUMMARY:⏰ '+a.title,rule,'DESCRIPTION:Alarme da Varredura da Vila (Brechó Virtual 10) — material de fã.','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BR VIRTUAL 10//Varredura da Vila//PT','BEGIN:VEVENT','UID:'+a.id+'@varreduradavila','DTSTAMP:'+f(new Date()),'DTSTART:'+f(dt),'SUMMARY:⏰ '+a.title,rule,'DESCRIPTION:Alarme da Varredura da Vila (BR VIRTUAL 10) — material de fã.','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const link=document.createElement('a');link.href=url;link.download='alarme-varredura.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
@@ -530,7 +530,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png" alt="Guardião da Brechó Virtual 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=11" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -557,7 +557,7 @@ function bindApoiar(root){
 views.sobre=()=>{
   const a=D.cat.about;const cookies=store.get('cookies',null);
   return `<section class="card"><h2>Sobre o aplicativo</h2>
-  <p>Varredura da Vila é o aplicativo de fã da <strong>Brechó Virtual 10</strong> para Clash of Clans: varredura pelo JSON do jogo com dias e recursos para maximizar do CV1 ao CV19, troféus com sons e Mural Central, alarmes discretos, heróis por CV, ${D.layouts.length} layouts prontos com copiar código, ${D.skins.length} skins com volta estimada, vídeos de evolução e de ataque do canal @Bartolomeu_Paulo, calculadora de guerra, visita à vila do amigo pela tag e os jogos oficiais da Supercell.</p>
+  <p>Varredura da Vila é o aplicativo de fã da <strong>BR VIRTUAL 10</strong> para Clash of Clans: varredura pelo JSON do jogo com dias e recursos para maximizar do CV1 ao CV19, troféus com sons e Mural Central, alarmes discretos, heróis por CV, ${D.layouts.length} layouts prontos com copiar código, ${D.skins.length} skins com volta estimada, vídeos de evolução e de ataque do canal @Bartolomeu_Paulo, calculadora de guerra, visita à vila do amigo pela tag e os jogos oficiais da Supercell.</p>
   <p><strong>Versão:</strong> ${esc(D.cat.app.version)}<br><strong>Produção:</strong> ${esc(a.production)}<br>
   <strong>Contato:</strong> <a href="mailto:${esc(a.contactEmail)}">${esc(a.contactEmail)}</a><br>${esc(a.evolutionTable)}</p>
   <p>${esc(a.safety)}</p>
@@ -611,7 +611,7 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/layouts.json?v=11'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
       loadJSON('data/catalogue.json'),loadJSON('data/gamedata.json')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;

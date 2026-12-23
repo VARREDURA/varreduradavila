@@ -77,3 +77,6 @@ iframe.video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
 .hero-face-emoji{font-size:44px;display:block;line-height:64px}
 .hero-face.on{border-color:#ffd23f;background:#17457f;box-shadow:0 0 0 2px #ffd23f66}
 .hero-face small{opacity:.85;font-weight:600}
+
+/* VLibras: lateral direita, acima das abas fixas (20), abaixo do modal (40) e do aviso (50) */
+div[vw]{z-index:30!important}

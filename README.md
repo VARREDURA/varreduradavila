@@ -1,6 +1,6 @@
 # Varredura da Vila (fã) — site público completo
 
-Material de fã, não oficial, da Brechó Virtual 10. Sem afiliação ou endosso da Supercell.
+Material de fã, não oficial, da BR VIRTUAL 10. Sem afiliação ou endosso da Supercell.
 Clash of Clans, imagens, personagens e marcas são propriedade da Supercell Oy.
 
 Site estático instalável (PWA), 100% gratuito, sem servidor: varredura pelo JSON,

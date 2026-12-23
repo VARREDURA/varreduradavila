@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Varredura da Vila — material de fã, não oficial. Quantos dias faltam para maximizar seu Centro de Vila, do CV1 ao CV19. 100% gratuito, pela Brechó Virtual 10.">
+<meta name="description" content="Varredura da Vila — material de fã, não oficial. Quantos dias faltam para maximizar seu Centro de Vila, do CV1 ao CV19. 100% gratuito, pela BR VIRTUAL 10.">
 <meta name="theme-color" content="#071a3a">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="Varredura da Vila (fã) — Brechó Virtual 10">
+<meta property="og:title" content="Varredura da Vila (fã) — BR VIRTUAL 10">
 <meta property="og:description" content="Material de fã, não oficial. Varredura, layouts, skins, troféus e alarmes para a sua vila — 100% gratuito.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/marca.png">
-<link rel="icon" href="assets/marca.png">
-<link rel="apple-touch-icon" href="assets/marca.png">
+<meta property="og:image" content="assets/marca.png?v=11">
+<link rel="icon" href="assets/marca.png?v=11">
+<link rel="apple-touch-icon" href="assets/marca.png?v=11">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Varredura da Vila (fã) — Brechó Virtual 10</title>
-<link rel="stylesheet" href="style.css?v=10">
+<title>Varredura da Vila (fã) — BR VIRTUAL 10</title>
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div class="fan">Material de fã, não oficial — sem afiliação ou endosso da Supercell.</div>
 <header>
-  <img class="marca" src="assets/marca.png" alt="Marca oficial Brechó Virtual 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante">
+  <img class="marca" src="assets/marca.png?v=11" alt="Marca oficial BR VIRTUAL 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante">
   <div class="empresa"><span class="empresa-br">BR</span><span class="empresa-nome">VIRTUAL <b>10</b></span></div>
   <p class="kicker">BR VIRTUAL 10 apresenta</p>
   <h1>Varredura da Vila</h1>
@@ -30,13 +30,26 @@
 <nav id="tabs" aria-label="Abas do aplicativo"></nav>
 <main id="app" aria-live="polite"><p class="card">Carregando a vila…</p></main>
 <footer>
-  <p>© 2026 Brechó Virtual 10 — produção do aplicativo. Todos os direitos reservados.</p>
+  <p>© 2026 BR VIRTUAL 10 — produção do aplicativo. Todos os direitos reservados.</p>
   <p>Contato: <a href="mailto:contatobrechovirtual10@gmail.com">contatobrechovirtual10@gmail.com</a></p>
   <p>Clash of Clans, imagens, personagens e marcas são propriedade da Supercell Oy. Material de fã, não oficial, sem afiliação/endosso. Agradecemos à Supercell pelas imagens.</p>
+  <p>Acessibilidade em Libras pelo VLibras, ferramenta gratuita do Governo Federal: toque no botão azul na lateral e depois no texto que quer traduzir.</p>
   <p id="versao"></p>
 </footer>
 <div id="toast" role="status"></div>
 <div id="modal" hidden></div>
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
+<!-- VLibras: acessibilidade em Libras (ferramenta gratuita do Governo Federal) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  // Se o servico do VLibras estiver fora do ar, o aplicativo segue funcionando sem ele.
+  try { if (window.VLibras) new window.VLibras.Widget({ rootPath: 'https://vlibras.gov.br/app', position: 'R' }); } catch (e) {}
+</script>
 </body>
 </html>
