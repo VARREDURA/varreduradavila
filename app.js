@@ -364,10 +364,13 @@ function bindHerois(root){
     else if(cv<=6)note='<p>No CV'+cv+' é só o Rei Bárbaro nível 1 — ele começa a evoluir a partir do CV7.</p>';
     root.querySelector('#heroOut').innerHTML=note+`<div class="grid2">${heroes.map(h=>{
       const max=(h.maxLevelByTownHall.find(x=>x.townHall===cv)||{}).maxLevel||0;
-      return `<div class="item"><img class="contain" src="${esc(h.imageUrl)}" alt="${esc(h.name)}" loading="lazy" onerror="this.remove()">
+      const topo=Math.max(...h.maxLevelByTownHall.map(x=>x.maxLevel),1);
+      const grafico='<div class="grafico" hidden><p><strong>Nível máximo por Centro de Vila</strong></p>'+h.maxLevelByTownHall.filter(x=>x.maxLevel>0).map(x=>'<div class="barra-linha"><span>CV'+x.townHall+'</span><div class="barra"><i style="width:'+Math.round(x.maxLevel/topo*100)+'%;background:'+esc(h.color)+'"></i></div><b>'+x.maxLevel+'</b></div>').join('')+'</div>';
+      return `<div class="item heroi-card" role="button" tabindex="0" aria-expanded="false"><img class="contain" src="${esc(h.imageUrl)}" alt="${esc(h.name)}" loading="lazy" onerror="this.remove()">
       <span class="badge" style="background:${esc(h.color)};color:#111">chega no CV${h.unlockTownHall}</span>
-      <h3>${esc(h.name)}</h3><p>${max>0?'Nível máximo no CV'+cv+': <strong>'+max+'</strong>':'Ainda não chegou no CV'+cv+' — libera no CV'+h.unlockTownHall+'.'}</p></div>`;
+      <h3>${esc(h.name)}</h3><p>${max>0?'Nível máximo no CV'+cv+': <strong>'+max+'</strong>':'Ainda não chegou no CV'+cv+' — libera no CV'+h.unlockTownHall+'.'}</p><p class="dica">Toque para ver o gráfico 📊</p>${grafico}</div>`;
     }).join('')}</div>`;
+    root.querySelectorAll('.heroi-card').forEach(c=>{const abre=()=>{const g=c.querySelector('.grafico');g.hidden=!g.hidden;c.setAttribute('aria-expanded',String(!g.hidden));const dica=c.querySelector('.dica');if(dica)dica.textContent=g.hidden?'Toque para ver o gráfico 📊':'Toque para fechar o gráfico'};c.addEventListener('click',abre);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre()}})});
     bump('heroes',heroes.length,'set');
   };
   draw();

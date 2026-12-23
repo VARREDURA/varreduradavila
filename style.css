@@ -61,3 +61,12 @@ iframe.video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
 .empresa-br{background:linear-gradient(135deg,#ffd94d,#f5a623);color:#231a00;font-weight:900;font-size:1.5rem;letter-spacing:1px;padding:6px 12px;border-radius:12px;box-shadow:0 4px 14px #0008}
 .empresa-nome{color:#fff;font-weight:900;font-size:1.5rem;letter-spacing:3px}
 .empresa-nome b{color:#ffd94d}
+
+.heroi-card{cursor:pointer}
+.grafico{margin-top:10px;text-align:left}
+.barra-linha{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.85rem}
+.barra-linha span{flex:0 0 42px;font-weight:700}
+.barra-linha b{flex:0 0 34px;text-align:right}
+.barra{flex:1;height:14px;background:#ffffff1a;border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:999px}
+.dica{opacity:.85;font-size:.9rem}
