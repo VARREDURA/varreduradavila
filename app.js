@@ -252,7 +252,7 @@ function bindVarredura(root){
     const s=store.get('scans',[]).find(x=>x.id===b.dataset.id);if(s){root.querySelector('#json').value=s.json;run(s.json,false)}
   }));
   root.querySelectorAll('.delete-scan').forEach(b=>b.addEventListener('click',()=>{
-    store.set('scans',store.get('scans',[]).filter(x=>x.id!==b.dataset.id));toast('Varredura apagada.');render();
+    store.set('scans',store.get('scans',[]).filter(x=>x.id!==b.dataset.id));toast('Varredura apagada.');render(true);
   }));
   root.querySelector('#friendGo').addEventListener('click',async()=>{
     const raw=root.querySelector('#friendTag').value.trim().toUpperCase().replace(/^#/,'');
@@ -341,7 +341,7 @@ function bindAlarmes(root){
     const p=await Notification.requestPermission();toast(p==='granted'?'🔔 Notificações permitidas!':'Notificações não permitidas — os alarmes tocam com o app aberto.');
   });
   root.querySelectorAll('.del-alarm').forEach(b=>b.addEventListener('click',()=>{
-    store.set('alarms',alarms().filter(a=>a.id!==b.dataset.id));render();
+    store.set('alarms',alarms().filter(a=>a.id!==b.dataset.id));render(true);
   }));
   root.querySelectorAll('.ics-one').forEach(b=>b.addEventListener('click',()=>{
     const a=alarms().find(x=>x.id===b.dataset.id);if(a)icsFor(a);
@@ -417,8 +417,8 @@ function bindVila(root){
     root.querySelectorAll('.open-layout').forEach(a=>a.addEventListener('click',()=>register(a.dataset.id)));
   };
   draw();
-  root.querySelectorAll('#layoutCVs button').forEach(b=>b.addEventListener('click',()=>{layoutCV=b.dataset.cv;render()}));
-  root.querySelectorAll('#layoutTypes button').forEach(b=>b.addEventListener('click',()=>{layoutType=b.dataset.t;render()}));
+  root.querySelectorAll('#layoutCVs button').forEach(b=>b.addEventListener('click',()=>{layoutCV=b.dataset.cv;render(true)}));
+  root.querySelectorAll('#layoutTypes button').forEach(b=>b.addEventListener('click',()=>{layoutType=b.dataset.t;render(true)}));
 }
 let skinState={q:'',hero:'todos',filter:'todas',sort:'cedo',page:1};
 function skinReturn(s){return s.estimatedReturnDate?new Date(s.estimatedReturnDate+'T12:00:00'):null}
@@ -484,8 +484,8 @@ function bindSkins(root){
   }));
   draw();bindSkinAlarms(root);
   root.querySelector('#skinSearch').addEventListener('input',e=>{skinState.q=e.target.value;skinState.page=1;draw()});
-  root.querySelectorAll('#skinHeroes button').forEach(b=>b.addEventListener('click',()=>{skinState.hero=b.dataset.h;skinState.page=1;render()}));
-  root.querySelectorAll('#skinFilters button').forEach(b=>b.addEventListener('click',()=>{skinState.filter=b.dataset.f;skinState.page=1;render()}));
+  root.querySelectorAll('#skinHeroes button').forEach(b=>b.addEventListener('click',()=>{skinState.hero=b.dataset.h;skinState.page=1;render(true)}));
+  root.querySelectorAll('#skinFilters button').forEach(b=>b.addEventListener('click',()=>{skinState.filter=b.dataset.f;skinState.page=1;render(true)}));
   root.querySelector('#skinSort').addEventListener('change',e=>{skinState.sort=e.target.value;skinState.page=1;draw()});
   root.querySelector('#skinMore').addEventListener('click',()=>{skinState.page++;draw()});
 }
@@ -572,12 +572,14 @@ function bindSobre(root){
   root.querySelector('#cookieRefuse').addEventListener('click',()=>{store.set('cookies','refuse');toast('Recusado — o básico continua funcionando.');render()});
 }
 const binders={varredura:bindVarredura,trofeus:bindTrofeus,alarmes:bindAlarmes,herois:bindHerois,vila:bindVila,skins:bindSkins,evolucao:bindVideos,alem:bindVideos,jogos:bindJogos,apoiar:bindApoiar,sobre:bindSobre};
-function render(){
+function render(manter){
+  const y=window.scrollY;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   const app=$('#app');app.innerHTML=views[tab]();
   if(binders[tab])binders[tab](app);
   bump('tabs',tab,'addset');
-  window.scrollTo({top:0});
+  if(manter){window.scrollTo({top:y});requestAnimationFrame(()=>window.scrollTo({top:y}))}
+  else{const t=document.querySelector('#tabs');if(t)window.scrollTo({top:t.offsetTop,behavior:'smooth'})}
 }
 async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(path);return r.json()}
 async function boot(){
