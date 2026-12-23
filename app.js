@@ -437,7 +437,7 @@ views.skins=()=>{
 function bindSkins(root){
   const now=new Date();
   const soon=D.skins.filter(s=>{const r=skinReturn(s);return s.exclusive===0&&r&&(r-now)/86400000>=0&&(r-now)/86400000<=75}).sort((a,b)=>skinReturn(a)-skinReturn(b));
-  root.querySelector('#skinSoon').innerHTML=soon.length?`<h3>🔜 Voltando em breve</h3>${soon.slice(0,8).map(s=>`<p><strong>${esc(s.name)}</strong> (${esc(s.heroName)}) — volta estimada em ${skinReturn(s).toLocaleDateString('pt-BR')} <button class="btn ghost skin-alarm" data-name="${esc(s.name)}" data-date="${s.estimatedReturnDate}">⏰ Alarmar dia 15</button></p>`).join('')}`:'';
+  root.querySelector('#skinSoon').innerHTML=soon.length?`<h3>🔜 Voltando em breve</h3>${soon.slice(0,8).map(s=>`<p><strong>${esc(s.name)}</strong> (${esc(s.heroName)}) — volta estimada em ${skinReturn(s).toLocaleDateString('pt-BR')}</p>`).join('')}`:'';
   const filtered=()=>{
     let list=D.skins.filter(s=>{
       if(skinState.hero!=='todos'&&s.hero!==skinState.hero)return false;
