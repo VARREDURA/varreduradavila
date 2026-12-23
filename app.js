@@ -428,7 +428,8 @@ views.skins=()=>{
   <p><strong>${D.skins.length} skins lançadas até hoje.</strong> Volta estimada: <strong>1 ano depois do lançamento, no dia 15</strong> daquele mês. Exclusivas de colaboração não voltam. As Majestic dos 6 heróis são <strong>grátis no Hall de Evolução, para todo mundo</strong>.</p>
   <p>Base conferida em ${esc(D.cat.app.skinsUpdated)}.</p>
   <input id="skinSearch" placeholder="Buscar skin ou herói (ex.: gladiador, rainha)…" value="${esc(skinState.q)}" aria-label="Buscar skin">
-  <div class="filters" id="skinHeroes">${heroes.map(([k,l])=>`<button data-h="${k}" class="${skinState.hero===k?'on':''}">${l}</button>`).join('')}</div>
+  <p><strong>Toque num herói para ver todas as skins dele:</strong></p>
+  <div class="hero-faces" id="skinHeroes"><button data-h="todos" class="hero-face ${skinState.hero==='todos'?'on':''}"><span class="hero-face-emoji">👑</span>Todos<br><small>${D.skins.length} skins</small></button>${(D.heroes||[]).map(h=>`<button data-h="${esc(h.code)}" class="hero-face ${skinState.hero===h.code?'on':''}"><img src="${esc(h.imageUrl)}" alt="${esc(h.name)}" onerror="this.remove()">${esc(h.name)}<br><small>${D.skins.filter(s=>s.hero===h.code).length} skins</small></button>`).join('')}</div>
   <div class="filters" id="skinFilters">${D.cat.skinsMeta.filters.map(f=>`<button data-f="${f.key}" class="${skinState.filter===f.key?'on':''}">${esc(f.label)}</button>`).join('')}</div>
   <label>Ordenar pela volta<select id="skinSort"><option value="cedo"${skinState.sort==='cedo'?' selected':''}>Volta mais cedo</option><option value="tarde"${skinState.sort==='tarde'?' selected':''}>Volta mais tarde</option></select></label>
   <div id="skinSoon"></div><p id="skinCount"></p><div class="grid" id="skinGrid"></div>

@@ -70,3 +70,10 @@ iframe.video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
 .barra{flex:1;height:14px;background:#ffffff1a;border-radius:999px;overflow:hidden}
 .barra i{display:block;height:100%;border-radius:999px}
 .dica{opacity:.85;font-size:.9rem}
+
+.hero-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.hero-face{background:#0d2a52;color:#fff;border:2px solid #ffffff33;border-radius:16px;padding:10px 6px;font-weight:700;cursor:pointer}
+.hero-face img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px}
+.hero-face-emoji{font-size:44px;display:block;line-height:64px}
+.hero-face.on{border-color:#ffd23f;background:#17457f;box-shadow:0 0 0 2px #ffd23f66}
+.hero-face small{opacity:.85;font-weight:600}
