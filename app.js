@@ -591,7 +591,7 @@ async function boot(){
       const max=(h.maxLevelByTownHall.find(x=>x.townHall===19)||{}).maxLevel;
       return `<button class="hero-chip" data-hero="${esc(h.name)}" data-max="${max}"><img src="${esc(h.imageUrl)}" alt="" onerror="this.remove()">${esc(h.name)}<br>nível ${max} no CV19</button>`;
     }).join('');
-    document.querySelectorAll('.hero-chip').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.hero+': nível máximo '+b.dataset.max+' no CV19')));
+    document.querySelectorAll('.hero-chip').forEach(b=>b.addEventListener('click',()=>{tab='herois';render();document.querySelector('#tabs').scrollIntoView({behavior:'smooth'});toast(b.dataset.hero+': nível máximo '+b.dataset.max+' no CV19')}));
     registerVisit();checkTrophies();checkAlarms();setInterval(checkAlarms,30000);
     render();
   }catch(e){
