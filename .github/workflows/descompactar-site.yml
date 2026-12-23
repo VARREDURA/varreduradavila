@@ -1,0 +1,32 @@
+name: Publicar site completo
+on:
+  push:
+    paths:
+      - 'varreduradavila-completo.zip'
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e substituir o site
+        run: |
+          mkdir -p /tmp/site
+          unzip -o varreduradavila-completo.zip -d /tmp/site
+          # se o zip tiver uma pasta raiz unica, usa o conteudo dela
+          if [ ! -f /tmp/site/index.html ]; then
+            inner=$(find /tmp/site -maxdepth 2 -name index.html | head -1)
+            if [ -n "$inner" ]; then cp -r "$(dirname "$inner")"/. /tmp/site/; fi
+          fi
+          test -f /tmp/site/index.html
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
+          cp -r /tmp/site/. .
+          rm -f varreduradavila-completo.zip
+      - name: Commit do site completo
+        run: |
+          git config user.name "VARREDURA"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Site completo Varredura da Vila (11 abas)" || echo "nada a commitar"
+          git push
