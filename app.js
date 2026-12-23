@@ -572,7 +572,32 @@ function bindSobre(root){
   root.querySelector('#cookieAccept').addEventListener('click',()=>{store.set('cookies','accept');toast('🍪 Aceito! Obrigado.');render()});
   root.querySelector('#cookieRefuse').addEventListener('click',()=>{store.set('cookies','refuse');toast('Recusado — o básico continua funcionando.');render()});
 }
-const binders={varredura:bindVarredura,trofeus:bindTrofeus,alarmes:bindAlarmes,herois:bindHerois,vila:bindVila,skins:bindSkins,evolucao:bindVideos,alem:bindVideos,jogos:bindJogos,apoiar:bindApoiar,sobre:bindSobre};
+
+views.guerra=()=>`<section class="card"><p class="kicker">antes de atacar, calcula</p><h2>⚔️ Guerra</h2>
+<p>Escolha o <strong>CV do inimigo</strong> e veja o vídeo de ataque do canal @Bartolomeu_Paulo para aquele CV. Sem exército inventado: quem ensina é o vídeo.</p>
+<label>Meu CV<select id="warMe2">${[13,14,15,16,17,18,19].map(n=>`<option>${n}</option>`).join('')}</select></label>
+<label>CV inimigo<select id="warEnemy2">${[13,14,15,16,17,18,19].map(n=>`<option${n===15?' selected':''}>${n}</option>`).join('')}</select></label>
+<button class="btn" id="warGo2">⚔️ Ver como atacar</button><div id="warOut2"></div></section>
+<section class="card"><h2>🎬 Como atacar, por CV</h2>
+<div class="grid2">${D.cat.attackVideos.map(v=>videoCard(v,'CV'+v.townHall)).join('')}</div>
+<p><a href="https://www.youtube.com/@Bartolomeu_Paulo/search?query=Clash" target="_blank" rel="noopener">Buscar mais Clash no canal</a></p></section>
+<section class="card"><h2>🛡️ Layouts de guerra prontos</h2>
+<p>Defesa forte para Guerra de Clãs, CV13–CV19, com copiar código na aba Layouts.</p>
+<button class="btn" id="warLayouts">Ver layouts de guerra</button></section>`;
+function bindGuerra(root){
+  root.querySelector('#warGo2').addEventListener('click',()=>{
+    const me=Number(root.querySelector('#warMe2').value),en=Number(root.querySelector('#warEnemy2').value);
+    bump('war');
+    const verdict=me>en?'✅ Ataque favorável — seu CV está acima, vai pra cima!':me===en?'⚔️ Duelo de igual para igual — estratégia decide.':'🔥 Ataque de baixo para cima — difícil, mas 2 estrelas valem ouro.';
+    const v=D.cat.attackVideos.find(x=>x.townHall===en);
+    root.querySelector('#warOut2').innerHTML=`<p><strong>CV${me} × CV${en}:</strong> ${verdict}</p>${v?videoCard(v,'Ataque contra CV'+en):'<p>Sem vídeo específico para esse CV ainda — veja os vídeos abaixo.</p>'}`;
+    bindVideos(root);
+  });
+  root.querySelector('#warLayouts').addEventListener('click',()=>{layoutType='guerra';tab='vila';render()});
+  bindVideos(root);
+}
+
+const binders={guerra:bindGuerra,varredura:bindVarredura,trofeus:bindTrofeus,alarmes:bindAlarmes,herois:bindHerois,vila:bindVila,skins:bindSkins,evolucao:bindVideos,alem:bindVideos,jogos:bindJogos,apoiar:bindApoiar,sobre:bindSobre};
 function render(manter){
   const y=window.scrollY;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
@@ -591,7 +616,7 @@ async function boot(){
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
-    $('#tabs').innerHTML=D.cat.tabs.map(t=>`<button data-tab="${t.key}">${esc(t.label)}</button>`).join('');
+    const tabsAll=[...D.cat.tabs];const li=tabsAll.findIndex(t=>t.key==='vila');tabsAll.splice(li+1,0,{key:'guerra',label:'⚔️ Guerra'});$('#tabs').innerHTML=tabsAll.map(t=>`<button data-tab="${t.key}">${esc(t.label)}</button>`).join('');
     document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
     $('#heroStrip').innerHTML=(D.heroes||[]).map(h=>{
       const max=(h.maxLevelByTownHall.find(x=>x.townHall===19)||{}).maxLevel;
