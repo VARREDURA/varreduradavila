@@ -96,3 +96,14 @@ div[vw]{z-index:30!important}
 .install-card ol{margin:0;padding-left:1.35rem;line-height:1.5}
 .install-card li{margin:7px 0}
 @media(max-width:640px){.install-grid{grid-template-columns:1fr}.install-guide{padding:15px}}
+
+
+/* Menu em pirâmide (v19): fileiras centradas, topo mais estreito e base larga */
+nav{flex-direction:column;align-items:center;gap:7px;padding:12px 10px}
+.tab-row{display:flex;justify-content:center;gap:7px;width:100%;margin:0 auto}
+.tab-row-1{width:min(68%,560px)}
+.tab-row-2,.tab-row-3{width:min(86%,760px)}
+.tab-row-4{width:min(100%,920px)}
+nav .tab-row button{flex:1 1 0;min-width:0;padding:10px 6px;font-size:clamp(.78rem,3.4vw,.95rem);line-height:1.15;white-space:normal;box-shadow:0 3px 10px #0005}
+nav .tab-row button.on{box-shadow:0 4px 14px #ffd23f55}
+@media(max-width:480px){nav{gap:6px;padding:10px 8px}.tab-row{gap:6px}.tab-row-1{width:76%}.tab-row-2,.tab-row-3{width:92%}nav .tab-row button{padding:9px 4px;border-radius:16px}}

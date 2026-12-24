@@ -874,7 +874,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=18" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=19" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -956,12 +956,12 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=18'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=18'),loadJSON('data/gamedata.json?v=18')]);
+      loadJSON('data/layouts.json?v=19'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=19'),loadJSON('data/gamedata.json?v=19')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
-    const tabsAll=[...D.cat.tabs];const li=tabsAll.findIndex(t=>t.key==='vila');tabsAll.splice(li+1,0,{key:'guerra',label:'⚔️ Guerra'});$('#tabs').innerHTML=tabsAll.map(t=>`<button data-tab="${t.key}">${esc(t.label)}</button>`).join('');
+    const tabsAll=[...D.cat.tabs];const li=tabsAll.findIndex(t=>t.key==='vila');tabsAll.splice(li+1,0,{key:'guerra',label:'⚔️ Guerra'});const rows=[2,3,3,4];let at=0;$('#tabs').innerHTML=rows.map((n,i)=>{const part=tabsAll.slice(at,at+n);at+=n;return `<div class="tab-row tab-row-${i+1}">${part.map(t=>`<button data-tab="${t.key}">${esc(t.label)}</button>`).join('')}</div>`}).join('');
     document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
     $('#heroStrip').innerHTML=(D.heroes||[]).map(h=>{
       const max=(h.maxLevelByTownHall.find(x=>x.townHall===19)||{}).maxLevel;
