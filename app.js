@@ -549,7 +549,8 @@ function videoCard(v,badge){
 function bindVideos(root){
   root.querySelectorAll('.play-video').forEach(b=>b.addEventListener('click',()=>{
     bump('videos',b.dataset.id,'addset');
-    b.parentElement.querySelector('.player').innerHTML=`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1" title="${esc(b.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    const origin=encodeURIComponent(location.origin);
+    b.parentElement.querySelector('.player').innerHTML=`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1&playsinline=1&rel=0&origin=${origin}" title="${esc(b.dataset.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     b.remove();
   }));
 }
@@ -873,7 +874,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=17" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=18" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -955,8 +956,8 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=17'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=17'),loadJSON('data/gamedata.json?v=17')]);
+      loadJSON('data/layouts.json?v=18'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=18'),loadJSON('data/gamedata.json?v=18')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
