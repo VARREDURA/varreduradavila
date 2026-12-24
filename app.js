@@ -116,40 +116,67 @@ function scanVillage(v){
   let builders=0;(v.buildings||[]).forEach(b=>{if(b.data===1000015||b.data===1000064)builders+=(b.cnt||1)});
   builders=Math.min(6,Math.max(1,builders||5));
   const rows=[];const queues={builder:0,lab:0,pet:0,hero:0,equip:0};
+  const queueStats={builder:{items:0,done:0,total:0},lab:{items:0,done:0,total:0},pet:{items:0,done:0,total:0},hero:{items:0,done:0,total:0}};
   const costs={};let doneLevels=0,totalLevels=0;const evolving=[];
+  const labEntry=(v.buildings||[]).find(b=>b.data===1000007);
+  const labLvl=labEntry?labEntry.lvl:0;
+  const labMax=th>=3?Math.min(17,th-2):0;
+  const labItem=byId[1000007];
+  let labUpgradeSec=0;
+  if(labItem)for(let l=labLvl;l<labMax;l++)labUpgradeSec+=(labItem.levels[l]||[])[2]||0;
+  if(labEntry&&labEntry.timer)labUpgradeSec=Math.max(0,labUpgradeSec-((labItem.levels[labLvl]||[])[2]||0))+labEntry.timer;
   const fields=[...new Set(items.map(i=>i.field))];
   for(const field of fields){
     const entries=v[field]||[];
     const have={};
     entries.forEach(e=>{have[e.data]=have[e.data]||[];for(let n=0;n<(e.cnt||1);n++)have[e.data].push(e)});
     items.filter(i=>i.field===field).forEach(item=>{
-      const want=(item.counts||[])[th-1]||0;if(!want)return;
-      const owned=(have[item.id]||[]).slice(0,want);
-      const maxLvl=item.levels.filter(l=>field==='equipment'||l[3]<=th).length;
-      let remainSec=0,remainCost={};let minLvl=Infinity;
+      const ownedAll=have[item.id]||[];
+      let want;
+      if(Array.isArray(item.counts))want=item.counts[th-1]||0;
+      else if(field==='equipment')want=ownedAll.length?1:0;
+      else want=(ownedAll.length||((item.levels[0]||[])[3]||99)<=th)?1:0;
+      if(!want)return;
+      const owned=ownedAll.slice(0,want);
+      const maxLvl=field==='equipment'?item.levels.length:item.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0);
+      if(!maxLvl)return;
+      let remainSec=0,remainCost={};let minLvl=Infinity,doneHere=0;
       for(let n=0;n<want;n++){
         const e=owned[n];const lvl=e?e.lvl:0;minLvl=Math.min(minLvl,lvl);
-        doneLevels+=Math.min(lvl,maxLvl);totalLevels+=maxLvl;
+        doneHere+=Math.min(lvl,maxLvl);doneLevels+=Math.min(lvl,maxLvl);totalLevels+=maxLvl;
         if(e&&e.timer){remainSec+=e.timer;evolving.push({name:item.name,sec:e.timer})}
-        for(let l=lvl;l<maxLvl;l++){
+        for(let l=lvl+(e&&e.timer?1:0);l<maxLvl;l++){
           const row=item.levels[l];if(!row)break;
           if(field==='equipment'){remainSec+=0;['shiny','glowy','starry'].forEach((r,idx)=>{remainCost[r]=(remainCost[r]||0)+(row[idx]||0)})}
           else{remainSec+=row[2]||0;const r=RES[row[1]]||'gold';remainCost[r]=(remainCost[r]||0)+(row[0]||0)}
         }
       }
       Object.entries(remainCost).forEach(([r,c])=>costs[r]=(costs[r]||0)+c);
-      const q=item.queue||'builder';queues[q]=(queues[q]||0)+remainSec;
-      rows.push({name:item.name,cat:item.cat,want,minLvl:minLvl===Infinity?0:minLvl,maxLvl,remainSec,remainCost});
+      const q=field==='heroes'?'hero':field==='pets'?'pet':(item.queue||'builder');
+      queues[q]=(queues[q]||0)+remainSec;
+      if(queueStats[q]){queueStats[q].items++;queueStats[q].done+=doneHere;queueStats[q].total+=maxLvl*want}
+      rows.push({name:item.name,cat:item.cat,queue:q,want,minLvl:minLvl===Infinity?0:minLvl,maxLvl,remainSec,remainCost});
     });
   }
-  const builderDays=queues.builder/86400/builders;
-  const days=Math.max(builderDays,(queues.lab||0)/86400,(queues.pet||0)/86400,(queues.hero||0)/86400/builders);
+  const builderDays=(queues.builder+queues.hero)/86400/builders;
+  const days=Math.max(builderDays,(queues.lab||0)/86400,(queues.pet||0)/86400);
   const pct=totalLevels?Math.round(doneLevels/totalLevels*1000)/10:0;
-  return{th,builders,rows,queues,costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
+  return{th,builders,rows,queues,queueStats,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
 }
 function fmtDur(sec){
   if(!sec)return'—';const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);
   if(d>0)return d+'d'+(h?' '+h+'h':'');if(h>0)return h+'h';return Math.max(1,Math.round(sec/60))+'min';
+}
+function fmtLongDur(sec){
+  if(!sec)return'0 dias';
+  const days=Math.ceil(sec/86400);
+  if(days<60)return days+(days===1?' dia':' dias');
+  const years=Math.floor(days/365),months=Math.floor((days-years*365)/30),rest=days-years*365-months*30;
+  const parts=[];
+  if(years)parts.push(years+(years===1?' ano':' anos'));
+  if(months)parts.push(months+(months===1?' mês':' meses'));
+  if(rest&&!years)parts.push(rest+(rest===1?' dia':' dias'));
+  return '≈ '+parts.join(' e ');
 }
 function costText(c){
   const labels=D.game.constants.costLabel;
@@ -162,14 +189,21 @@ function renderScanResult(v,isDemo){
   const date=new Date(Date.now()+r.days*86400000).toLocaleDateString('pt-BR');
   const cats={};r.rows.forEach(row=>{(cats[row.cat]=cats[row.cat]||[]).push(row)});
   const catLabels=D.game.constants.categoryLabel;
-  const q=(label,sec,div)=>`<div class="item"><strong>${label}</strong><div class="big">${fmtDur(sec/(div||1))}</div><p>${sec>0?'fila de evolução':'tudo maximizado aqui 🎉'}</p></div>`;
+  const labDate=new Date(Date.now()+r.lab.researchSec*1000).toLocaleDateString('pt-BR');
+  const q=(label,sec,div,key,extra)=>{
+    const st=r.queueStats[key]||{items:0,done:0,total:0};
+    const detail=extra||(st.total?`${st.done} de ${st.total} níveis no CV${r.th}`:'ainda não desbloqueado neste CV');
+    return `<div class="item"><strong>${label}</strong><div class="big">${sec>0?fmtLongDur(sec/(div||1)):(st.total?'Maximizado 🎉':'—')}</div><p>${sec>0?'fila de evolução · '+fmtDur(sec/(div||1)):'tudo maximizado aqui 🎉'}<br>${detail}</p></div>`;
+  };
+  const labDetail=r.lab.max?`Prédio nível ${r.lab.lvl} → máximo ${r.lab.max} no CV${r.th}${r.lab.upgradeSec>0?' · falta '+fmtDur(r.lab.upgradeSec)+' de construtor no prédio':' · prédio maximizado'}<br>Pesquisas de tropas, feitiços e cerco: ${r.queueStats.lab.done} de ${r.queueStats.lab.total} níveis${r.lab.researchSec>0?' · pronto ~'+labDate:''}`:'Laboratório desbloqueia no CV3';
   return `<section class="card" id="scanResult">
     <h2>🔍 Sua vila: CV${r.th}${r.tag?' · '+esc(r.tag):''}</h2>
     <div class="big">${r.pct}%</div><p>do caminho até maximizar o CV${r.th}</p>
     <div class="progress"><i style="width:${Math.min(100,r.pct)}%"></i></div>
-    <p><strong>${r.days<1?fmtDur(r.days*86400):Math.ceil(r.days)+' dias'}</strong> para maximizar (estimativa com filas sempre ocupadas) — data estimada: <strong>${date}</strong>.</p>
+    <p><strong>${r.days<1?fmtDur(r.days*86400):fmtLongDur(r.days*86400)+' ('+Math.ceil(r.days)+' dias)'}</strong> para maximizar (estimativa com filas sempre ocupadas) — data estimada: <strong>${date}</strong>.</p>
     <label>Construtores trabalhando<select id="buildersSel">${[1,2,3,4,5,6].map(n=>`<option${n===r.builders?' selected':''}>${n}</option>`).join('')}</select></label>
-    <div class="grid2">${q('🔨 Construtores ('+r.builders+')',r.queues.builder,r.builders)}${q('🧪 Laboratório',r.queues.lab)}${q('🐾 Casa dos Pets',r.queues.pet)}${q('👑 Heróis',r.queues.hero,r.builders)}</div>
+    <div class="grid2">${q('🔨 Construtores ('+r.builders+')',r.queues.builder,r.builders,'builder')}${q('🧪 Laboratório',r.queues.lab,1,'lab',labDetail)}${q('🐾 Casa dos Pets',r.queues.pet,1,'pet')}${q('👑 Heróis',r.queues.hero,r.builders,'hero')}</div>
+    <p>🧪 <strong>Laboratório no CV${r.th}:</strong> nível máximo do prédio é <strong>${r.lab.max||'—'}</strong> (você está no ${r.lab.lvl}). Tempo de pesquisas até maximizar tropas, feitiços e máquinas de cerco neste CV: <strong>${r.lab.researchSec>0?fmtLongDur(r.lab.researchSec)+' ('+Math.ceil(r.lab.researchSec/86400)+' dias), pronto ~'+labDate:'já está maximizado 🎉'}</strong>, com o laboratório sempre pesquisando e sem itens mágicos.</p>
     <h3>💰 Recursos que faltam</h3><p>${esc(costText(r.costs))}</p>
     ${r.evolving.length?`<h3>⏳ Evoluindo agora</h3>${r.evolving.map(e=>`<p><strong>${esc(e.name)}</strong> — pronto em ${fmtDur(e.sec)} <button class="btn ghost alarm-one" data-title="${esc(e.name)} pronto" data-sec="${e.sec}">⏰ Alarmar</button></p>`).join('')}`:''}
     <button class="btn" id="saveScan">💾 Salvar esta varredura</button>
@@ -181,8 +215,8 @@ function bindScanResult(root){
   const sel=root.querySelector('#buildersSel');
   if(sel)sel.addEventListener('change',()=>{
     const r=lastScan;if(!r)return;r.builders=Number(sel.value);
-    const days=Math.max(r.queues.builder/86400/r.builders,(r.queues.lab||0)/86400,(r.queues.pet||0)/86400,(r.queues.hero||0)/86400/r.builders);
-    toast('Com '+r.builders+' construtores: ~'+Math.ceil(days)+' dias para maximizar');
+    const days=Math.max((r.queues.builder+r.queues.hero)/86400/r.builders,(r.queues.lab||0)/86400,(r.queues.pet||0)/86400);
+    toast('Com '+r.builders+' construtores: '+fmtLongDur(days*86400)+' para maximizar');
   });
   root.querySelectorAll('.alarm-one').forEach(b=>b.addEventListener('click',()=>{
     const when=Date.now()+Number(b.dataset.sec)*1000;
@@ -530,7 +564,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=14" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=15" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -611,8 +645,8 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=14'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=14'),loadJSON('data/gamedata.json')]);
+      loadJSON('data/layouts.json?v=15'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=15'),loadJSON('data/gamedata.json?v=15')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
