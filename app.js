@@ -11,6 +11,7 @@ const itemName=i=>LANG==='en'?(i.en||i.name):i.name;
 const heroName=h=>LANG==='en'?(h.nameEn||h.name):h.name;
 const skinHeroName=n=>LANG==='en'?({'Rei Bárbaro':'Barbarian King','Rainha Arqueira':'Archer Queen','Príncipe Servo':'Minion Prince','Grande Guardião':'Grand Warden','Campeã Real':'Royal Champion','Duque Dragão':'Dragon Duke'}[n]||n):n;
 const EN_TEXT=[
+["Privacidade","Privacy"],["Termos","Terms"],["Guias da vila","Village guides"],
 ["📲 Como colocar o app na tela inicial do celular","📲 How to put the app on your phone home screen"],
 ["É rápido e gratuito: o ícone da Varredura fica junto dos seus outros aplicativos e abre em tela cheia, sem precisar procurar o link toda vez.","It is quick and free: the Village Scan icon sits with your other apps and opens full screen, so you do not need to find the link every time."],
 ["Android (Chrome)","Android (Chrome)"],
@@ -874,7 +875,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=19" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=20" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -956,8 +957,8 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=19'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=19'),loadJSON('data/gamedata.json?v=19')]);
+      loadJSON('data/layouts.json?v=20'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=20'),loadJSON('data/gamedata.json?v=20')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
