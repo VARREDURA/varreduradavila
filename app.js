@@ -11,6 +11,20 @@ const itemName=i=>LANG==='en'?(i.en||i.name):i.name;
 const heroName=h=>LANG==='en'?(h.nameEn||h.name):h.name;
 const skinHeroName=n=>LANG==='en'?({'Rei Bárbaro':'Barbarian King','Rainha Arqueira':'Archer Queen','Príncipe Servo':'Minion Prince','Grande Guardião':'Grand Warden','Campeã Real':'Royal Champion','Duque Dragão':'Dragon Duke'}[n]||n):n;
 const EN_TEXT=[
+["📲 Como colocar o app na tela inicial do celular","📲 How to put the app on your phone home screen"],
+["É rápido e gratuito: o ícone da Varredura fica junto dos seus outros aplicativos e abre em tela cheia, sem precisar procurar o link toda vez.","It is quick and free: the Village Scan icon sits with your other apps and opens full screen, so you do not need to find the link every time."],
+["Android (Chrome)","Android (Chrome)"],
+["Abra este site no navegador Chrome.","Open this site in the Chrome browser."],
+["Toque nos três pontinhos ⋮ no canto superior direito.","Tap the three dots ⋮ in the top-right corner."],
+["Toque em “Instalar app” ou “Adicionar à tela inicial”.","Tap “Install app” or “Add to Home screen”."],
+["Confirme em “Instalar” ou “Adicionar”.","Confirm with “Install” or “Add”."],
+["Pronto: o ícone da Varredura aparece na tela inicial, junto dos outros apps.","Done: the Village Scan icon appears on your home screen, with your other apps."],
+["iPhone (Safari)","iPhone (Safari)"],
+["Abra este site no navegador Safari.","Open this site in the Safari browser."],
+["Toque no botão Compartilhar, o quadradinho com a seta para cima.","Tap the Share button, the square with the upward arrow."],
+["Role a lista e toque em “Adicionar à Tela de Início”.","Scroll down and tap “Add to Home Screen”."],
+["Toque em “Adicionar”, no canto superior direito.","Tap “Add” in the top-right corner."],
+["Não precisa baixar nada da loja de aplicativos nem criar conta. As atualizações chegam automaticamente quando você abrir o app com internet.","You do not need to download anything from an app store or create an account. Updates arrive automatically when you open the app while online."],
 ["Material de fã, não oficial — sem afiliação ou endosso da Supercell.","Unofficial fan material — not affiliated with or endorsed by Supercell."],
 ["BR VIRTUAL 10 apresenta","BR VIRTUAL 10 presents"],["Varredura da Vila","Village Scan"],
 ["Quantos dias faltam para maximizar seu Centro de Vila — do CV1 ao CV19, item por item, sem chute.","How many days until you max your Town Hall — from TH1 to TH19, item by item, no guessing."],
@@ -859,7 +873,7 @@ views.apoiar=()=>{
   <p>${esc(s.intro)}</p>
   <p>Vilas apoiadoras: <strong>0</strong> — marcas da régua: ${s.milestones.join(' · ')}</p>
   <div class="progress"><i style="width:0%"></i></div>
-  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=16" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
+  <div class="grid2">${s.tiers.map(t=>`<div class="item">${t.tier==='lenda'?'<img class="contain" src="assets/marca.png?v=17" alt="Guardião da BR VIRTUAL 10">':''}<h3>${t.icon} ${esc(t.name)}${t.tier==='lenda'?' 👑':''}</h3><p>${esc(t.description)}</p></div>`).join('')}</div>
   <div class="item"><h3>🎁 ${esc(s.helpTitle)}</h3><p>${esc(s.helpText)}</p></div>
   <p>${esc(s.minimumText)}</p>
   <p>Apoio <strong>a partir de R$ ${s.minimumBrl}</strong> via Pix. A chave Pix é o e-mail:</p>
@@ -941,8 +955,8 @@ async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
-      loadJSON('data/layouts.json?v=16'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=16'),loadJSON('data/gamedata.json?v=16')]);
+      loadJSON('data/layouts.json?v=17'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
+      loadJSON('data/catalogue.json?v=17'),loadJSON('data/gamedata.json?v=17')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
