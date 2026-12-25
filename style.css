@@ -28,8 +28,19 @@ button.sec,a.sec{background:#fff;color:#071a3a}
 button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 textarea,input,select{width:100%;border-radius:12px;border:1px solid #ffffff33;background:var(--bg2);color:#fff;padding:12px;font-size:1rem;margin:6px 0}
 textarea{min-height:130px;font:14px ui-monospace,monospace}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+/* Grades de cards (v25): flex centralizado para a última linha nunca ficar
+   com card órfão encostado à esquerda — 1 card fica no meio, 2 ficam como
+   par centralizado, sempre no mesmo tamanho das colunas das outras linhas. */
+.grid,.grid2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;container-type:inline-size}
+.grid>*{flex:1 1 150px;max-width:220px;min-width:0}
+.grid2>*{flex:1 1 240px;max-width:340px;min-width:0}
+@container (min-width:268px){.grid>*{flex:0 1 calc((100% - 12px)/2);max-width:none}}
+@container (min-width:474px){.grid>*{flex:0 1 calc((100% - 24px)/3)}}
+@container (min-width:636px){.grid>*{flex:0 1 calc((100% - 36px)/4)}}
+@container (min-width:798px){.grid>*{flex:0 1 calc((100% - 48px)/5)}}
+@container (min-width:492px){.grid2>*{flex:0 1 calc((100% - 12px)/2);max-width:none}}
+@container (min-width:744px){.grid2>*{flex:0 1 calc((100% - 24px)/3)}}
+@container (min-width:996px){.grid2>*{flex:0 1 calc((100% - 36px)/4)}}
 .item{background:var(--card2);border:1px solid #ffffff1f;border-radius:16px;padding:12px}
 .item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--bg2)}
 .item img.contain{object-fit:contain;aspect-ratio:1}
@@ -56,7 +67,7 @@ a{color:var(--gold)}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
 .trophy.locked-t{opacity:.55}
 iframe.video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
-@media(max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.card{padding:15px}}
+@media(max-width:480px){.card{padding:15px}}
 
 .empresa{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 4px}
 .empresa-br{background:linear-gradient(135deg,#ffd94d,#f5a623);color:#231a00;font-weight:900;font-size:1.5rem;letter-spacing:1px;padding:6px 12px;border-radius:12px;box-shadow:0 4px 14px #0008}
