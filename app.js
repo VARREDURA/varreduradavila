@@ -960,7 +960,7 @@ async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
       loadJSON('data/layouts.json?v=20'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=20'),loadJSON('data/gamedata.json?v=20')]);
+      loadJSON('data/catalogue.json?v=20'),loadJSON('data/gamedata.json?v=32')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;
