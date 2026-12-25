@@ -109,6 +109,7 @@ const EN_TEXT=[
 ["Escolha o CV e o tipo","Choose TH and type"],["Copie o código ou abra no jogo","Copy the code or open in game"],["Confirme no jogo e salve como base","Confirm in game and save as a base"],
 ["⚔️ Guerra","⚔️ War"],["🌾 Farm","🌾 Farm"],["layout(s) aqui.","layout(s) here."],["Foto do layout CV","Photo of TH layout"],
 ["📋 Copiar código","📋 Copy code"],["🎮 Abrir no jogo","🎮 Open in game"],
+["No celular e no iPad abre direto no jogo. No PC, copie o código e abra no celular.","On phone and iPad it opens straight in the game. On PC, copy the code and open it on your phone."],
 ["Não inventamos código: ainda não há layout","We do not invent codes: there is no"],["de farm","farm"],["conferido para esse CV. Volte em breve.","layout checked for this TH yet. Come back soon."],
 ["⭐ Layouts mais utilizados","⭐ Most used layouts"],["Ranking das cópias feitas","Ranking of copies made"],["(no site público, sem servidor, cada aparelho tem o seu ranking).","(on the public site, with no server, each device has its own ranking)."],
 ["★ Top 1 geral","★ Overall Top 1"],["cópia(s) neste aparelho","copy(ies) on this device"],
@@ -728,6 +729,7 @@ views.vila=()=>{
   return `<section class="card"><p class="kicker">viu, gostou, copiou</p><h2>Layouts prontos</h2>
   <p>Escolha seu Centro de Vila, toque na foto da vila e copie o código. São <strong>${D.layouts.length} layouts</strong> (guerra e farm, CV13–CV19). O código copia o desenho, não as construções — você precisa ter as defesas do seu CV.</p>
   <ol><li>Escolha o CV e o tipo</li><li>Copie o código ou abra no jogo</li><li>Confirme no jogo e salve como base</li></ol>
+  <p class="aviso-layouts">📱 <strong>No celular e no iPad abre direto no jogo. No PC, copie o código e abra no celular.</strong></p>
   <div class="filters" id="layoutCVs">${['todos',13,14,15,16,17,18,19].map(n=>`<button data-cv="${n}" class="${String(layoutCV)===String(n)?'on':''}">${n==='todos'?'Todos':'CV'+n}</button>`).join('')}</div>
   <div class="filters" id="layoutTypes">${[['todos','Todos'],['guerra','⚔️ Guerra'],['farm','🌾 Farm']].map(([k,l])=>`<button data-t="${k}" class="${layoutType===k?'on':''}">${l}</button>`).join('')}</div>
   <p id="layoutCount"></p><div class="grid2" id="layoutGrid"></div></section>
