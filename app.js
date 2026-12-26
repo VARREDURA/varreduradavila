@@ -16,14 +16,12 @@ const EN_TEXT=[
 ["É rápido e gratuito: o ícone da Varredura fica junto dos seus outros aplicativos e abre em tela cheia, sem precisar procurar o link toda vez.","It is quick and free: the Village Scan icon sits with your other apps and opens full screen, so you do not need to find the link every time."],
 ["Android (Chrome)","Android (Chrome)"],
 ["Abra este site no navegador Chrome.","Open this site in the Chrome browser."],
-["Toque nos três pontinhos ⋮ no canto superior direito.","Tap the three dots ⋮ in the top-right corner."],
 ["Toque em “Instalar app” ou “Adicionar à tela inicial”.","Tap “Install app” or “Add to Home screen”."],
 ["Confirme em “Instalar” ou “Adicionar”.","Confirm with “Install” or “Add”."],
 ["Pronto: o ícone da Varredura aparece na tela inicial, junto dos outros apps.","Done: the Village Scan icon appears on your home screen, with your other apps."],
 ["iPhone (Safari)","iPhone (Safari)"],
 ["Abra este site no navegador Safari.","Open this site in the Safari browser."],
 ["Toque no botão Compartilhar, o quadradinho com a seta para cima.","Tap the Share button, the square with the upward arrow."],
-["Role a lista e toque em “Adicionar à Tela de Início”.","Scroll down and tap “Add to Home Screen”."],
 ["Toque em “Adicionar”, no canto superior direito.","Tap “Add” in the top-right corner."],
 ["Não precisa baixar nada da loja de aplicativos nem criar conta. As atualizações chegam automaticamente quando você abrir o app com internet.","You do not need to download anything from an app store or create an account. Updates arrive automatically when you open the app while online."],
 ["Material de fã, não oficial — sem afiliação ou endosso da Supercell.","Unofficial fan material — not affiliated with or endorsed by Supercell."],
@@ -160,8 +158,6 @@ const EN_TEXT=[
 ["Estratégia militar numa ilha tropical: monte a base e liberte o arquipélago.","Military strategy on a tropical island: build your base and free the archipelago."],
 ["RPG de ação online: cace monstros em mundos paralelos com os amigos.","Online action RPG: hunt monsters in parallel worlds with friends."],
 ["📱 Instalar este app na tela inicial","📱 Install this app on your home screen"],["Este site é instalável, sem baixar nada de loja:","This site is installable, without downloading from a store:"],
-["iPhone (Safari):","iPhone (Safari):"],["toque em Compartilhar →","tap Share →"],["Adicionar à Tela de Início","Add to Home Screen"],
-["Android (Chrome):","Android (Chrome):"],["menu ⋮ →","menu ⋮ →"],["Instalar aplicativo","Install app"],["ou Adicionar à tela inicial","or Add to home screen"],
 ["Depois é só abrir pelo ícone, como qualquer aplicativo.","Then just open it from the icon, like any app."],
 ["estilo Kickstarter + Patreon, do nosso jeito","Kickstarter + Patreon style, our way"],["Apoie a Vila","Support the Village"],
 ["O aplicativo é e continua 100% gratuito. Quem ajuda o canal e o site a crescer entra para o mural de apoiadores com o nome da vila — e desbloqueia um troféu de ouro.","The app is and remains 100% free. Those who help the channel and site grow join the supporters wall with their village name — and unlock a gold trophy."],
@@ -862,11 +858,7 @@ views.jogos=()=>{
   return `<section class="card"><p class="kicker">direto das lojas oficiais</p><h2>Jogos da Supercell</h2>
   <p>Baixe só pelos links oficiais (App Store e Google Play, Supercell Oy). Grátis, com compras dentro do jogo.</p>
   <div class="grid2">${card(g.featured,true)}${g.games.map(x=>card(x,false)).join('')}</div></section>
-  <section class="card"><h2>📱 Instalar este app na tela inicial</h2>
-  <p>Este site é instalável, sem baixar nada de loja:</p>
-  <ol><li><strong>iPhone (Safari):</strong> toque em Compartilhar → <strong>Adicionar à Tela de Início</strong></li>
-  <li><strong>Android (Chrome):</strong> menu ⋮ → <strong>Instalar aplicativo</strong> ou Adicionar à tela inicial</li></ol>
-  <p>Depois é só abrir pelo ícone, como qualquer aplicativo.</p></section>`;
+`;
 };
 function bindJogos(root){
   root.querySelectorAll('.store-link').forEach(a=>a.addEventListener('click',()=>bump('supercell')));

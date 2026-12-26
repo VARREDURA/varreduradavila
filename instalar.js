@@ -1,7 +1,6 @@
 // Botão "Download direto para o celular" (v27, pedido de Bartolomeu 25/12/2026).
 // Android/Chrome: usa beforeinstallprompt para instalar com um clique.
 // iPhone/Safari: iOS não permite instalação automática por botão, então abre
-// instruções curtas (Compartilhar → Adicionar à Tela de Início).
 // Se o app já estiver instalado (standalone), o botão não aparece.
 (function () {
   'use strict';
@@ -29,13 +28,7 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   function abrirInstrucoes() {
-    var passos = ehIOS
-      ? '<li>Toque em <strong>Compartilhar</strong> ⬆️<br><span style="font-size:14px;opacity:.85">(o quadradinho com a seta para cima, embaixo no Safari)</span></li>' +
-        '<li>Role a lista e toque em <strong>“Adicionar à Tela de Início”</strong> ➕</li>' +
-        '<li>Toque em <strong>“Adicionar”</strong> ✅</li>'
-      : '<li>Toque nos <strong>três pontinhos ⋮</strong> do navegador</li>' +
-        '<li>Toque em <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong> 📲</li>' +
-        '<li>Confirme em <strong>“Instalar”</strong> ✅</li>';
+    var passos = '<li>Toque em <strong>Download direto para o celular</strong> 📲</li>';
     var overlay = document.createElement('div');
     overlay.className = 'install-overlay';
     overlay.setAttribute('role', 'dialog');
