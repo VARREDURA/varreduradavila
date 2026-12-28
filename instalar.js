@@ -28,7 +28,13 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   function abrirInstrucoes() {
-    var passos = '<li>Toque em <strong>Download direto para o celular</strong> 📲</li>';
+    var passos = ehIOS
+      ? '<li>Abra esta página no <strong>Safari</strong>.</li>' +
+        '<li>Toque em <strong>Compartilhar</strong> ⬆️, na barra do Safari.</li>' +
+        '<li>Toque em <strong>Adicionar à Tela de Início</strong> e confirme em <strong>Adicionar</strong>.</li>'
+      : '<li>Abra esta página no <strong>Chrome</strong>.</li>' +
+        '<li>Toque no menu <strong>⋮</strong> do navegador.</li>' +
+        '<li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>';
     var overlay = document.createElement('div');
     overlay.className = 'install-overlay';
     overlay.setAttribute('role', 'dialog');
@@ -39,7 +45,9 @@
       '<div aria-hidden="true" style="font-size:42px;line-height:1">📲</div>' +
       '<h2>Colocar na tela inicial</h2>' +
       '<ol class="install-steps">' + passos + '</ol>' +
-      '<p style="margin:0 0 16px;font-size:14px;opacity:.9">Pronto: o ícone da Varredura fica junto dos seus aplicativos, grátis e sem loja.</p>' +
+      '<p style="margin:0 0 16px;font-size:14px;opacity:.9">' +
+      (ehIOS ? 'A Apple não libera instalar por botão: quem coloca o ícone é o Safari, em Compartilhar. ' : '') +
+      'Pronto: o ícone da Varredura fica junto dos seus aplicativos, grátis e sem loja.</p>' +
       '<button type="button" class="install-fechar">Entendi</button>' +
       '</div>';
     document.body.appendChild(overlay);
