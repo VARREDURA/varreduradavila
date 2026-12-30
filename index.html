@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/marca.png?v=20">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Varredura da Vila — Clash of Clans (fã) — BR VIRTUAL 10</title>
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=35">
 <meta name="google-site-verification" content="zg4ne6QObEAdNY09y_u4z-vxMrqwa6rV13ZQBceXVBY" />
 </head>
 <body>
@@ -24,6 +24,12 @@
     <button type="button" data-lang="pt" aria-pressed="true">🇧🇷 PT-BR</button>
     <button type="button" data-lang="en" aria-pressed="false">🇺🇸 English</button>
   </div>
+  <div class="orient-switch" role="group" aria-label="Orientação da tela / Screen orientation">
+    <span class="orient-label">Tela:</span>
+    <button type="button" data-orient="vertical" aria-pressed="true">📱 Vertical</button>
+    <button type="button" data-orient="horizontal" aria-pressed="false">📺 Horizontal</button>
+  </div>
+  <p class="orient-hint" id="orientHint" hidden></p>
   <img class="marca" src="assets/marca.png?v=20" alt="Marca oficial BR VIRTUAL 10 no jogo: guardião azul de pedra, barba vermelha e tronco gigante">
   <div class="empresa"><span class="empresa-br">BR</span><span class="empresa-nome">VIRTUAL <b>10</b></span></div>
   <p class="kicker">BR VIRTUAL 10 apresenta</p>
@@ -78,9 +84,9 @@
 </footer>
 <div id="toast" role="status"></div>
 <div id="modal" hidden></div>
-<script src="manutencao.js?v=20261230a" defer></script>
+<script src="manutencao.js?v=35" defer></script>
 <script src="instalar.js?v=34" defer></script>
-<script src="app.js?v=33" defer></script>
+<script src="app.js?v=35" defer></script>
 <!-- VLibras: acessibilidade em Libras (ferramenta gratuita do Governo Federal) -->
 <div vw class="enabled">
   <div vw-access-button class="active"></div>

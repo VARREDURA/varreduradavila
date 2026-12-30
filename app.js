@@ -303,6 +303,36 @@ function applyLang(){
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.lang===LANG)return;store.set('lang',b.dataset.lang);location.reload();
 }));
+/* ---------- orientação da tela: Vertical / Horizontal (v35) ----------
+   No iPhone o Safari não gira a página por botão: o modo Horizontal aplica
+   o layout largo na hora e pede para virar o celular. Onde o navegador
+   permite travar a orientação (tela cheia no Android), tenta travar. */
+function applyOrient(mode,fromClick){
+  const horiz=mode==='horizontal';
+  document.documentElement.classList.toggle('orient-horizontal',horiz);
+  document.documentElement.classList.toggle('orient-vertical',!horiz);
+  document.querySelectorAll('[data-orient]').forEach(b=>{
+    const on=b.dataset.orient===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  const hint=document.getElementById('orientHint');
+  const portrait=window.matchMedia('(orientation: portrait)').matches;
+  if(hint){
+    if(horiz&&portrait){hint.hidden=false;hint.textContent=LANG==='en'?'Wide layout on. Turn your phone sideways for the full horizontal screen.':'Layout largo ligado. Vire o celular de lado para a tela horizontal completa.'}
+    else if(!horiz&&!portrait){hint.hidden=false;hint.textContent=LANG==='en'?'Vertical layout on. Turn your phone upright for the full vertical screen.':'Layout vertical ligado. Vire o celular em pé para a tela vertical completa.'}
+    else hint.hidden=true;
+  }
+  if(fromClick){
+    store.set('orient',mode);
+    try{
+      if(screen.orientation&&screen.orientation.lock)screen.orientation.lock(horiz?'landscape':'portrait').catch(()=>{});
+    }catch(e){}
+    toast(horiz?(LANG==='en'?'Horizontal screen':'Tela horizontal'):(LANG==='en'?'Vertical screen':'Tela vertical'));
+  }
+}
+document.querySelectorAll('[data-orient]').forEach(b=>b.addEventListener('click',()=>applyOrient(b.dataset.orient,true)));
+window.addEventListener('orientationchange',()=>setTimeout(()=>applyOrient(store.get('orient','vertical'),false),80));
+window.addEventListener('resize',()=>applyOrient(store.get('orient','vertical'),false));
+applyOrient(store.get('orient','vertical'),false);
 if(LANG==='en'){
   const nativeConfirm=window.confirm.bind(window);
   window.confirm=msg=>nativeConfirm(translateText(msg));
@@ -447,12 +477,19 @@ function scanVillage(v){
       const owned=ownedAll.slice(0,want);
       const maxLvl=field==='equipment'?item.levels.length:item.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0);
       if(!maxLvl)return;
+      /* Muros no CV19: só 150 peças chegam ao nível 20 por enquanto; as
+         outras 200 param no 19. Alvo peça a peça, muros mais altos primeiro. */
+      const isWall=item.id===1000010;
+      let targets=null;
+      if(isWall&&th>=19&&maxLvl>=20){targets=[...Array(Math.min(150,want)).fill(20),...Array(Math.max(0,want-150)).fill(19)]}
+      const ownedSorted=targets?[...owned].sort((a,b)=>(b.lvl||0)-(a.lvl||0)):owned;
       let remainSec=0,remainCost={};let minLvl=Infinity,doneHere=0;
       for(let n=0;n<want;n++){
-        const e=owned[n];const lvl=e?e.lvl:0;minLvl=Math.min(minLvl,lvl);
-        doneHere+=Math.min(lvl,maxLvl);doneLevels+=Math.min(lvl,maxLvl);totalLevels+=maxLvl;
+        const e=ownedSorted[n];const lvl=e?e.lvl:0;minLvl=Math.min(minLvl,lvl);
+        const target=targets?targets[n]:maxLvl;
+        doneHere+=Math.min(lvl,target);doneLevels+=Math.min(lvl,target);totalLevels+=target;
         if(e&&e.timer){remainSec+=e.timer;evolving.push({name:itemName(item),sec:e.timer})}
-        for(let l=lvl+(e&&e.timer?1:0);l<maxLvl;l++){
+        for(let l=lvl+(e&&e.timer?1:0);l<target;l++){
           const row=item.levels[l];if(!row)break;
           if(field==='equipment'){remainSec+=0;['shiny','glowy','starry'].forEach((r,idx)=>{remainCost[r]=(remainCost[r]||0)+(row[idx]||0)})}
           else{remainSec+=row[2]||0;const r=RES[row[1]]||'gold';remainCost[r]=(remainCost[r]||0)+(row[0]||0)}
@@ -461,14 +498,31 @@ function scanVillage(v){
       Object.entries(remainCost).forEach(([r,c])=>costs[r]=(costs[r]||0)+c);
       const q=field==='heroes'?'hero':field==='pets'?'pet':(item.queue||'builder');
       queues[q]=(queues[q]||0)+remainSec;
-      if(queueStats[q]){queueStats[q].items++;queueStats[q].done+=doneHere;queueStats[q].total+=maxLvl*want}
+      if(queueStats[q]){queueStats[q].items++;queueStats[q].done+=doneHere;queueStats[q].total+=targets?targets.reduce((a,b)=>a+b,0):maxLvl*want}
       rows.push({name:itemName(item),cat:item.cat,queue:q,want,minLvl:minLvl===Infinity?0:minLvl,maxLvl,remainSec,remainCost});
     });
+  }
+  /* Resumo dos muros do CV atual, direto do JSON varrido (sem inventar):
+     total do CV, já no nível máximo, quantos faltam e nível de cada um. */
+  let walls=null;
+  const wallItem=byId[1000010];
+  if(wallItem&&Array.isArray(wallItem.counts)){
+    const total=wallItem.counts[th-1]||0;
+    const maxWallLvl=wallItem.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0);
+    if(total>0&&maxWallLvl>0){
+      const byLevel={};let placed=0;
+      (v.buildings||[]).filter(b=>b.data===1000010).forEach(b=>{const c=b.cnt||1;byLevel[b.lvl]=(byLevel[b.lvl]||0)+c;placed+=c});
+      const capTop=(th>=19&&maxWallLvl>=20)?150:total;
+      const atTop=Math.min(byLevel[maxWallLvl]||0,capTop);
+      let atTarget=atTop;
+      if(capTop<total)atTarget+=Math.min(Math.max(0,(byLevel[maxWallLvl-1]||0)-Math.max(0,capTop-(byLevel[maxWallLvl]||0))),total-capTop);
+      walls={total,placed,notPlaced:Math.max(0,total-placed),maxLvl:maxWallLvl,capTop,atMax:atTop,atTarget,missing:Math.max(0,total-atTarget),byLevel};
+    }
   }
   const builderDays=(queues.builder+queues.hero)/86400/builders;
   const days=Math.max(builderDays,(queues.lab||0)/86400,(queues.pet||0)/86400);
   const pct=totalLevels?Math.round(doneLevels/totalLevels*1000)/10:0;
-  return{th,builders,rows,queues,queueStats,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
+  return{th,builders,rows,queues,queueStats,walls,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
 }
 function fmtDur(sec){
   if(!sec)return'—';const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);
@@ -512,6 +566,13 @@ function renderScanResult(v,isDemo){
     <div class="grid2">${q('🔨 Construtores ('+r.builders+')',r.queues.builder,r.builders,'builder')}${q('🧪 Laboratório',r.queues.lab,1,'lab',labDetail)}${q('🐾 Casa dos Pets',r.queues.pet,1,'pet')}${q('👑 Heróis',r.queues.hero,r.builders,'hero')}</div>
     <p>🧪 <strong>Laboratório no CV${r.th}:</strong> nível máximo do prédio é <strong>${r.lab.max||'—'}</strong> (você está no ${r.lab.lvl}). Tempo de pesquisas até maximizar tropas, feitiços e máquinas de cerco neste CV: <strong>${r.lab.researchSec>0?fmtLongDur(r.lab.researchSec)+' ('+Math.ceil(r.lab.researchSec/86400)+' dias), pronto ~'+labDate:'já está maximizado 🎉'}</strong>, com o laboratório sempre pesquisando e sem itens mágicos.</p>
     <h3>💰 Recursos que faltam</h3><p>${esc(costText(r.costs))}</p>
+    ${r.walls?`<div class="muros-card" id="murosCard">
+      <h3>🧱 ${LANG==='en'?'Walls at TH'+r.th:'Muros do CV'+r.th}</h3>
+      <div class="muros-faltam">${fmt(r.walls.missing)}</div>
+      <p><strong>${r.walls.missing===1?(LANG==='en'?'wall still missing':'muro ainda falta'):(LANG==='en'?'walls still missing':'muros ainda faltam')}</strong> ${LANG==='en'?'to close the max level of your current Town Hall':'para fechar o nível máximo do seu Centro de Vila atual'} (${LANG==='en'?'level':'nível'} ${r.walls.maxLvl}${r.walls.capTop<r.walls.total?(LANG==='en'?', only '+fmt(r.walls.capTop)+' walls can reach it for now; the rest stop at level '+(r.walls.maxLvl-1):', só '+fmt(r.walls.capTop)+' muros chegam nele por enquanto; o resto para no nível '+(r.walls.maxLvl-1)):''}).</p>
+      <p>${LANG==='en'?'Total walls at TH'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · already at max level: <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · already done for this TH: <strong>'+fmt(r.walls.atTarget)+'</strong>':''):'Total de muros do CV'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · já no nível máximo: <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · já fechados para este CV: <strong>'+fmt(r.walls.atTarget)+'</strong>':'')}${r.walls.notPlaced?' · '+(LANG==='en'?'not placed yet: ':'ainda não colocados: ')+'<strong>'+fmt(r.walls.notPlaced)+'</strong>':''}</p>
+      <div class="muros-niveis">${Object.keys(r.walls.byLevel).map(Number).sort((a,b)=>b-a).map(l=>`<span${l>=r.walls.maxLvl?' class="max"':''}>${LANG==='en'?'Level':'Nível'} ${l}: ${fmt(r.walls.byLevel[l])}</span>`).join('')}${r.walls.notPlaced?`<span>${LANG==='en'?'Not placed':'Não colocados'}: ${fmt(r.walls.notPlaced)}</span>`:''}</div>
+    </div>`:''}
     ${r.evolving.length?`<h3>⏳ Evoluindo agora</h3>${r.evolving.map(e=>`<p><strong>${esc(e.name)}</strong> — pronto em ${fmtDur(e.sec)} <button class="btn ghost alarm-one" data-title="${esc(e.name)} pronto" data-sec="${e.sec}">⏰ Alarmar</button></p>`).join('')}`:''}
     <button class="btn" id="saveScan">💾 Salvar esta varredura</button>
     ${Object.entries(cats).map(([cat,rows])=>`<h3>${esc(catLabels[cat]||cat)}</h3><table><tr><th>Item</th><th>Nível</th><th>Falta</th><th>Custo</th></tr>${rows.map(row=>`<tr><td>${esc(row.name)}${row.want>1?' ×'+row.want:''}</td><td>${row.minLvl} → ${row.maxLvl}</td><td>${fmtDur(row.remainSec)}</td><td>${esc(costText(row.remainCost))}</td></tr>`).join('')}</table>`).join('')}
@@ -952,7 +1013,7 @@ async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
       loadJSON('data/layouts.json?v=20'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=20'),loadJSON('data/gamedata.json?v=32')]);
+      loadJSON('data/catalogue.json?v=35'),loadJSON('data/gamedata.json?v=32')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;

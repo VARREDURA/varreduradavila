@@ -141,3 +141,33 @@ nav .tab-row button.on{box-shadow:0 4px 14px #ffd23f55}
 
 .aviso-layouts{background:#0d2a5c;border:1px solid #8fd0ff;border-radius:12px;padding:10px 14px;margin:12px 0;color:#eef4ff;line-height:1.45}
 .aviso-layouts strong{color:#fff}
+
+/* Orientação da tela (v35): seletor Vertical/Horizontal no celular.
+   Vertical = leitura em pé (padrão). Horizontal = layout largo para usar
+   com o celular deitado; no iPhone o navegador não gira a página sozinho,
+   então o modo largo entra na hora e o aviso pede para virar o aparelho. */
+.orient-switch{display:flex;gap:6px;justify-content:center;align-items:center;margin:0 auto 10px;flex-wrap:wrap}
+.orient-label{color:var(--mut);font-weight:800;font-size:.92rem}
+.orient-switch button{background:var(--card);color:var(--mut);border:1px solid #ffffff33;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:.95rem;min-height:44px}
+.orient-switch button.on{background:var(--cyan);color:#04222b;border-color:var(--cyan)}
+.orient-hint{max-width:620px;margin:0 auto 10px;background:#0d2a5c;border:1px solid #8fd0ff;border-radius:12px;padding:10px 14px;color:#eef4ff;font-size:.95rem;line-height:1.45}
+html.orient-horizontal header,html.orient-horizontal main{max-width:1180px}
+html.orient-horizontal footer{max-width:1180px}
+html.orient-horizontal .sub{max-width:860px}
+html.orient-horizontal .tab-row-1{width:min(52%,560px)}
+html.orient-horizontal .tab-row-2,html.orient-horizontal .tab-row-3{width:min(72%,860px)}
+html.orient-horizontal .tab-row-4{width:min(100%,1100px)}
+html.orient-horizontal table{font-size:1rem}
+@media(orientation:landscape) and (max-height:560px){
+  header{padding-top:10px}
+  .marca{width:min(130px,22vw)}
+  h1{font-size:clamp(1.5rem,5vw,2.4rem)}
+  nav{position:static}
+}
+/* Cartão de muros (v35) */
+.muros-card{background:linear-gradient(180deg,#12315e,#0a1f3f);border:2px solid #d9a441;border-radius:16px;padding:16px;margin:14px 0;text-align:center}
+.muros-card h3{margin:.1em 0 .3em;color:#ffd76a}
+.muros-faltam{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1.05}
+.muros-niveis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.muros-niveis span{background:var(--bg2);border:1px solid #ffffff33;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.92rem}
+.muros-niveis span.max{border-color:var(--green);color:var(--green)}
