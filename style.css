@@ -142,7 +142,7 @@ nav .tab-row button.on{box-shadow:0 4px 14px #ffd23f55}
 .aviso-layouts{background:#0d2a5c;border:1px solid #8fd0ff;border-radius:12px;padding:10px 14px;margin:12px 0;color:#eef4ff;line-height:1.45}
 .aviso-layouts strong{color:#fff}
 
-/* Orientação da tela (v35): seletor Vertical/Horizontal no celular.
+/* Orientação da tela (v37): seletor Vertical/Horizontal no celular.
    Vertical = leitura em pé (padrão). Horizontal = layout largo para usar
    com o celular deitado; no iPhone o navegador não gira a página sozinho,
    então o modo largo entra na hora e o aviso pede para virar o aparelho. */
@@ -164,10 +164,39 @@ html.orient-horizontal table{font-size:1rem}
   h1{font-size:clamp(1.5rem,5vw,2.4rem)}
   nav{position:static}
 }
-/* Cartão de muros (v35) */
+/* Cartão de muros (v37) */
 .muros-card{background:linear-gradient(180deg,#12315e,#0a1f3f);border:2px solid #d9a441;border-radius:16px;padding:16px;margin:14px 0;text-align:center}
 .muros-card h3{margin:.1em 0 .3em;color:#ffd76a}
 .muros-faltam{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1.05}
 .muros-niveis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .muros-niveis span{background:var(--bg2);border:1px solid #ffffff33;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.92rem}
 .muros-niveis span.max{border-color:var(--green);color:var(--green)}
+
+/* v37: Horizontal visível mesmo com iPhone em pé */
+html.orient-horizontal body{font-size:15px}
+html.orient-horizontal header{padding:8px 10px 2px}
+html.orient-horizontal .marca{width:min(110px,28vw)}
+html.orient-horizontal h1{font-size:clamp(1.35rem,6vw,2.4rem)}
+html.orient-horizontal .sub{font-size:.92rem;line-height:1.35}
+html.orient-horizontal main{padding:4px 8px 32px}
+html.orient-horizontal .card{padding:12px;margin:9px 0;border-radius:14px}
+html.orient-horizontal nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px}
+html.orient-horizontal .tab-row{display:contents}
+html.orient-horizontal nav .tab-row button{flex:0 0 auto;padding:9px 12px;white-space:nowrap}
+html.orient-horizontal .grid2>*{flex:0 1 calc((100% - 12px)/2);max-width:none}
+html.orient-horizontal .grid>*{flex:0 1 calc((100% - 24px)/3);max-width:none}
+html.orient-horizontal ol,html.orient-horizontal ul{columns:2;column-gap:28px}
+#clearScan{min-height:44px}
+
+/* v38: Vertical explícito e visível, mesmo com aparelho deitado */
+.orient-switch button{min-height:52px;padding:12px 20px;font-size:1rem}
+.orient-switch button.on{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #00c2ff66}
+.orient-switch button.on::before{content:"✓ "}
+html.orient-vertical header,html.orient-vertical main{max-width:620px;margin-left:auto;margin-right:auto}
+html.orient-vertical footer{max-width:620px;margin-left:auto;margin-right:auto}
+html.orient-vertical .sub{max-width:560px}
+html.orient-vertical body{font-size:16px}
+html.orient-vertical nav{flex-direction:column;flex-wrap:wrap;overflow-x:visible}
+html.orient-vertical .tab-row{display:flex}
+html.orient-vertical .grid2>*,html.orient-vertical .grid>*{flex:1 1 100%;max-width:100%}
+html.orient-vertical ol,html.orient-vertical ul{columns:1}

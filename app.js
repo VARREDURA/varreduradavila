@@ -40,7 +40,7 @@ const EN_TEXT=[
 ["⏰ Alarme programado neste aparelho!","⏰ Alarm set on this device!"],["Baixar também o arquivo de calendário (.ics) para avisar com o app fechado?","Also download the calendar file (.ics) to be notified with the app closed?"],
 ["Construtor liberando","Builder freeing up"],["Laboratório","Laboratory"],["Herói","Hero"],["Guerra","War"],["Skin voltando","Skin returning"],["Outro","Other"],["Só uma vez","Once only"],["Todo dia","Every day"],["Toda semana","Every week"],["Todo mês","Every month"],
 ["Sua vila: CV","Your village: TH"],["do caminho até maximizar o CV","of the way to maxing TH"],
-["para maximizar (estimativa com filas sempre ocupadas) — data estimada:","to max out (estimate assuming queues always busy) — estimated date:"],
+["para fechar o CV${r.th} (estimativa com filas sempre ocupadas; só níveis liberados neste CV) — data estimada:","to max out (estimate assuming queues always busy) — estimated date:"],
 ["Construtores trabalhando","Builders working"],["🔨 Construtores","🔨 Builders"],["🧪 Laboratório","🧪 Laboratory"],["🐾 Casa dos Pets","🐾 Pet House"],["👑 Heróis","👑 Heroes"],
 ["fila de evolução","upgrade queue"],["tudo maximizado aqui 🎉","all maxed here 🎉"],["Maximizado 🎉","Maxed 🎉"],
 ["níveis no CV","levels at TH"],["ainda não desbloqueado neste CV","not unlocked yet at this TH"],
@@ -462,6 +462,9 @@ function scanVillage(v){
   let labUpgradeSec=0;
   if(labItem)for(let l=labLvl;l<labMax;l++)labUpgradeSec+=(labItem.levels[l]||[])[2]||0;
   if(labEntry&&labEntry.timer)labUpgradeSec=Math.max(0,labUpgradeSec-((labItem.levels[labLvl]||[])[2]||0))+labEntry.timer;
+  const blacksmithItem=byId[1000070];
+  const blacksmithMax=blacksmithItem?blacksmithItem.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0):0;
+  const squadBarracksLvl=((v.buildings||[]).find(b=>b.data===1000106)||{}).lvl||0;
   const fields=[...new Set(items.map(i=>i.field))];
   for(const field of fields){
     const entries=v[field]||[];
@@ -471,11 +474,12 @@ function scanVillage(v){
       const ownedAll=have[item.id]||[];
       let want;
       if(Array.isArray(item.counts))want=item.counts[th-1]||0;
-      else if(field==='equipment')want=ownedAll.length?1:0;
-      else want=(ownedAll.length||((item.levels[0]||[])[3]||99)<=th)?1:0;
+      else if(field==='equipment')want=(ownedAll.length&&blacksmithMax>0)?1:0;
+      else if(item.squadIndex)want=(ownedAll.length||squadBarracksLvl>=item.squadIndex)?1:0;
+      else want=((item.levels[0]||[])[3]||99)<=th?1:0;
       if(!want)return;
       const owned=ownedAll.slice(0,want);
-      const maxLvl=field==='equipment'?item.levels.length:item.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0);
+      const maxLvl=field==='equipment'?item.levels.reduce((m,l,idx)=>l[3]<=blacksmithMax?idx+1:m,0):item.levels.reduce((m,l,idx)=>l[3]<=th?idx+1:m,0);
       if(!maxLvl)return;
       /* Muros no CV19: só 150 peças chegam ao nível 20 por enquanto; as
          outras 200 param no 19. Alvo peça a peça, muros mais altos primeiro. */
@@ -519,10 +523,19 @@ function scanVillage(v){
       walls={total,placed,notPlaced:Math.max(0,total-placed),maxLvl:maxWallLvl,capTop,atMax:atTop,atTarget,missing:Math.max(0,total-atTarget),byLevel};
     }
   }
+  const knownNames={1000001:'Centro de Vila',93000000:'Aprendiz de Construtor',93000001:'Assistente de Laboratório',93000002:'Prospector',103000008:'Torrefador (defesa artesanal)',103000009:'Bombas Aéreas (defesa artesanal)',103000010:'Lançador de Lava (defesa artesanal)',103000011:'Vela Quente (defesa artesanal)',103000012:'Caçador de Heróis (defesa artesanal)',103000013:'Catapulta de Bolo (defesa artesanal)'};
+  const mainFields=['buildings','traps','units','siege_machines','spells','heroes','pets','equipment','guardians','helpers'];
+  const unknown=[];
+  mainFields.forEach(f=>{(v[f]||[]).forEach(e=>{if(!byId[e.data]&&e.data!==1000001)unknown.push({field:f,id:e.data,lvl:e.lvl||1,name:knownNames[e.data]||null})})});
+  const builderNames={1000033:'Muro',1000034:'Salão do Construtor',1000035:'Coletor de Elixir',1000036:'Armazém de Elixir',1000037:'Mina de Ouro',1000038:'Armazém de Ouro',1000039:'Torre do Relógio',1000040:'Quartel do Construtor',1000041:'Canhão Duplo',1000042:'Acampamento',1000043:'Tesla Oculta',1000044:'Canhão',1000045:'Morteiro Múltiplo',1000046:'Laboratório Estelar',1000048:'Torre de Arqueiras',1000049:'Acampamento de Reforços',1000050:'Fogos de Artifício',1000051:'Posto de Guarda',1000052:'Mega Tesla',1000053:'Altar da Máquina de Batalha',1000054:'Bombas Aéreas',1000055:'Esmagador',1000056:'Torrefador',1000057:'Canhão Gigante',1000058:'Mina de Gemas',1000063:'Lançador de Lava',1000065:'Controle do B.O.B',1000078:'Posto Avançado do O.T.T.O',1000080:'Altar do Helicóptero de Batalha',1000081:'Besta',1000082:'Cabana de Cura',12000010:'Armadilha de Mola',12000011:'Armadilha de Empurrão',12000013:'Mina',12000014:'Mega Mina',4000031:'Bárbaro Enfurecido',4000032:'Arqueira Sorrateira',4000033:'Servo Beta',4000034:'Gigante Boxeador',4000035:'Bombardeiro',4000036:'P.E.K.K.A Poderosa',4000037:'Carrinho de Canhão',4000038:'Dirigível Esqueleto',4000041:'Dragão Bebê',4000042:'Bruxa da Noite',4000070:'Planador Corredor',4000106:'Mago de Fogo Elétrico',28000003:'Máquina de Batalha',28000005:'Helicóptero de Batalha'};
+  const builderFields=['buildings2','traps2','units2','heroes2'];
+  let builderRecords=0;const builderSeen={};
+  builderFields.forEach(f=>{(v[f]||[]).forEach(e=>{builderRecords++;const n=builderNames[e.data];if(n)builderSeen[n]=Math.max(builderSeen[n]||0,e.lvl||1)})});
+  const builderBase={records:builderRecords,items:Object.entries(builderSeen).map(([name,lvl])=>({name,lvl})).sort((a,b)=>a.name.localeCompare(b.name))};
   const builderDays=(queues.builder+queues.hero)/86400/builders;
   const days=Math.max(builderDays,(queues.lab||0)/86400,(queues.pet||0)/86400);
   const pct=totalLevels?Math.round(doneLevels/totalLevels*1000)/10:0;
-  return{th,builders,rows,queues,queueStats,walls,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
+  return{th,builders,rows,queues,queueStats,walls,unknown,builderBase,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
 }
 function fmtDur(sec){
   if(!sec)return'—';const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);
@@ -559,24 +572,25 @@ function renderScanResult(v,isDemo){
   const labDetail=r.lab.max?`Prédio nível ${r.lab.lvl} → máximo ${r.lab.max} no CV${r.th}${r.lab.upgradeSec>0?' · falta '+fmtDur(r.lab.upgradeSec)+' de construtor no prédio':' · prédio maximizado'}<br>Pesquisas de tropas, feitiços e cerco: ${r.queueStats.lab.done} de ${r.queueStats.lab.total} níveis${r.lab.researchSec>0?' · pronto ~'+labDate:''}`:'Laboratório desbloqueia no CV3';
   return `<section class="card" id="scanResult">
     <h2>🔍 Sua vila: CV${r.th}${r.tag?' · '+esc(r.tag):''}</h2>
-    <div class="big">${r.pct}%</div><p>do caminho até maximizar o CV${r.th}</p>
+    <div class="big">${r.pct}%</div><p>do caminho até fechar o CV${r.th} — só o seu CV atual, nada de CV acima</p>
     <div class="progress"><i style="width:${Math.min(100,r.pct)}%"></i></div>
     <p><strong>${r.days<1?fmtDur(r.days*86400):fmtLongDur(r.days*86400)+' ('+Math.ceil(r.days)+' dias)'}</strong> para maximizar (estimativa com filas sempre ocupadas) — data estimada: <strong>${date}</strong>.</p>
     <label>Construtores trabalhando<select id="buildersSel">${[1,2,3,4,5,6].map(n=>`<option${n===r.builders?' selected':''}>${n}</option>`).join('')}</select></label>
     <div class="grid2">${q('🔨 Construtores ('+r.builders+')',r.queues.builder,r.builders,'builder')}${q('🧪 Laboratório',r.queues.lab,1,'lab',labDetail)}${q('🐾 Casa dos Pets',r.queues.pet,1,'pet')}${q('👑 Heróis',r.queues.hero,r.builders,'hero')}</div>
     <p>🧪 <strong>Laboratório no CV${r.th}:</strong> nível máximo do prédio é <strong>${r.lab.max||'—'}</strong> (você está no ${r.lab.lvl}). Tempo de pesquisas até maximizar tropas, feitiços e máquinas de cerco neste CV: <strong>${r.lab.researchSec>0?fmtLongDur(r.lab.researchSec)+' ('+Math.ceil(r.lab.researchSec/86400)+' dias), pronto ~'+labDate:'já está maximizado 🎉'}</strong>, com o laboratório sempre pesquisando e sem itens mágicos.</p>
-    <h3>💰 Recursos que faltam</h3><p>${esc(costText(r.costs))}</p>
+    <h3>💰 Gasto total para fechar o CV${r.th}</h3><p>Só itens e níveis liberados no CV${r.th}. Nada de CV acima entra nesta conta.</p><p>${esc(costText(r.costs))}</p>
     ${r.walls?`<div class="muros-card" id="murosCard">
-      <h3>🧱 ${LANG==='en'?'Walls at TH'+r.th:'Muros do CV'+r.th}</h3>
+      <h3>🧱 ${LANG==='en'?'Walls TH'+r.th+': level '+r.walls.maxLvl:'Muros CV'+r.th+': nível '+r.walls.maxLvl}</h3>
       <div class="muros-faltam">${fmt(r.walls.missing)}</div>
-      <p><strong>${r.walls.missing===1?(LANG==='en'?'wall still missing':'muro ainda falta'):(LANG==='en'?'walls still missing':'muros ainda faltam')}</strong> ${LANG==='en'?'to close the max level of your current Town Hall':'para fechar o nível máximo do seu Centro de Vila atual'} (${LANG==='en'?'level':'nível'} ${r.walls.maxLvl}${r.walls.capTop<r.walls.total?(LANG==='en'?', only '+fmt(r.walls.capTop)+' walls can reach it for now; the rest stop at level '+(r.walls.maxLvl-1):', só '+fmt(r.walls.capTop)+' muros chegam nele por enquanto; o resto para no nível '+(r.walls.maxLvl-1)):''}).</p>
-      <p>${LANG==='en'?'Total walls at TH'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · already at max level: <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · already done for this TH: <strong>'+fmt(r.walls.atTarget)+'</strong>':''):'Total de muros do CV'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · já no nível máximo: <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · já fechados para este CV: <strong>'+fmt(r.walls.atTarget)+'</strong>':'')}${r.walls.notPlaced?' · '+(LANG==='en'?'not placed yet: ':'ainda não colocados: ')+'<strong>'+fmt(r.walls.notPlaced)+'</strong>':''}</p>
+      <p><strong>${r.walls.missing===1?(LANG==='en'?'wall still missing':'muro ainda falta'):(LANG==='en'?'walls still missing':'muros ainda faltam')}</strong> ${LANG==='en'?'to max your walls at TH'+r.th+'. Max wall level at TH'+r.th+' is level '+r.walls.maxLvl:'para fechar os muros do CV'+r.th+'. Nível máximo dos muros no CV'+r.th+' é o nível '+r.walls.maxLvl}${r.walls.capTop<r.walls.total?(LANG==='en'?', and only '+fmt(r.walls.capTop)+' walls can reach it for now; the rest stop at level '+(r.walls.maxLvl-1):', e só '+fmt(r.walls.capTop)+' muros chegam nele por enquanto; o resto para no nível '+(r.walls.maxLvl-1)):''}.</p>
+      <p>${LANG==='en'?'You are TH'+r.th+'. Total walls at TH'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · already at wall level '+r.walls.maxLvl+': <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · already done for this TH: <strong>'+fmt(r.walls.atTarget)+'</strong>':''):'Você é CV'+r.th+'. Total de muros do CV'+r.th+': <strong>'+fmt(r.walls.total)+'</strong> · já no nível '+r.walls.maxLvl+' de muro: <strong>'+fmt(r.walls.atMax)+'</strong>'+(r.walls.capTop<r.walls.total?' · já fechados para este CV: <strong>'+fmt(r.walls.atTarget)+'</strong>':'')}${r.walls.notPlaced?' · '+(LANG==='en'?'not placed yet: ':'ainda não colocados: ')+'<strong>'+fmt(r.walls.notPlaced)+'</strong>':''}</p>
       <div class="muros-niveis">${Object.keys(r.walls.byLevel).map(Number).sort((a,b)=>b-a).map(l=>`<span${l>=r.walls.maxLvl?' class="max"':''}>${LANG==='en'?'Level':'Nível'} ${l}: ${fmt(r.walls.byLevel[l])}</span>`).join('')}${r.walls.notPlaced?`<span>${LANG==='en'?'Not placed':'Não colocados'}: ${fmt(r.walls.notPlaced)}</span>`:''}</div>
     </div>`:''}
     ${r.evolving.length?`<h3>⏳ Evoluindo agora</h3>${r.evolving.map(e=>`<p><strong>${esc(e.name)}</strong> — pronto em ${fmtDur(e.sec)} <button class="btn ghost alarm-one" data-title="${esc(e.name)} pronto" data-sec="${e.sec}">⏰ Alarmar</button></p>`).join('')}`:''}
     <button class="btn" id="saveScan">💾 Salvar esta varredura</button>
     ${Object.entries(cats).map(([cat,rows])=>`<h3>${esc(catLabels[cat]||cat)}</h3><table><tr><th>Item</th><th>Nível</th><th>Falta</th><th>Custo</th></tr>${rows.map(row=>`<tr><td>${esc(row.name)}${row.want>1?' ×'+row.want:''}</td><td>${row.minLvl} → ${row.maxLvl}</td><td>${fmtDur(row.remainSec)}</td><td>${esc(costText(row.remainCost))}</td></tr>`).join('')}</table>`).join('')}
-    <p>Fora da conta: Vila do Construtor e itens fora da tabela do jogo ${esc(D.game.gameBuild)} — sem inventar número.</p>
+    <h3>Fora da conta</h3>
+    ${r.builderBase.records?`<p>A Vila do Construtor veio no JSON (${r.builderBase.records} registros detectados${r.builderBase.items.length?': '+r.builderBase.items.map(i=>esc(i.name)+' nível '+i.lvl).join(', '):''}), mas esta varredura calcula só a Vila Principal — nada dela entra no gasto do CV${r.th}.</p>`:''}
   </section>`;
 }
 function bindScanResult(root){
@@ -622,6 +636,7 @@ views.varredura=()=>{
   <ol><li>No jogo: <strong>Configurações</strong></li><li><strong>Mais configurações</strong></li><li><strong>Exportar dados</strong></li><li><strong>Copiar</strong> e colar aqui embaixo</li></ol>
   <textarea id="json" placeholder='Cole aqui o JSON da vila, ex.: {"buildings":[...]}' aria-label="JSON da vila"></textarea>
   <button class="btn" id="pasteScan">📋 Colar e varrer</button>
+  <button class="btn ghost" id="clearScan" style="min-height:44px">🧹 Limpar</button>
   <button class="btn sec" id="doScan">🔍 Fazer varredura</button>
   <button class="btn ghost" id="demoScan">🧪 Testar com uma vila de exemplo</button>
   <div id="scanOut"></div></section>
@@ -646,6 +661,7 @@ function bindVarredura(root){
     bindScanResult(root);root.querySelector('#scanResult').scrollIntoView({behavior:'smooth'});
   };
   root.querySelector('#doScan').addEventListener('click',()=>run(root.querySelector('#json').value.trim(),false));
+  root.querySelector('#clearScan').addEventListener('click',()=>{const box=root.querySelector('#json');box.value='';root.querySelector('#scanOut').innerHTML='';lastScan=null;lastVillage=null;box.focus();toast('🧹 Limpo! Cole o JSON da próxima vila.');});
   root.querySelector('#pasteScan').addEventListener('click',async()=>{
     try{const t=await navigator.clipboard.readText();root.querySelector('#json').value=t;run(t,false)}
     catch(e){toast('Não consegui ler a área de transferência — cole manualmente na caixa.')}
