@@ -492,7 +492,7 @@ function scanVillage(v){
         const e=ownedSorted[n];const lvl=e?e.lvl:0;minLvl=Math.min(minLvl,lvl);
         const target=targets?targets[n]:maxLvl;
         doneHere+=Math.min(lvl,target);doneLevels+=Math.min(lvl,target);totalLevels+=target;
-        if(e&&e.timer){remainSec+=e.timer;evolving.push({name:itemName(item),sec:e.timer})}
+        if(e&&e.timer){remainSec+=e.timer;const q0=field==='heroes'?'hero':field==='pets'?'pet':(item.queue||'builder');evolving.push({name:itemName(item),sec:e.timer,queue:q0,field,id:item.id,lvl:e.lvl})}
         for(let l=lvl+(e&&e.timer?1:0);l<target;l++){
           const row=item.levels[l];if(!row)break;
           if(field==='equipment'){remainSec+=0;['shiny','glowy','starry'].forEach((r,idx)=>{remainCost[r]=(remainCost[r]||0)+(row[idx]||0)})}
@@ -532,10 +532,13 @@ function scanVillage(v){
   let builderRecords=0;const builderSeen={};
   builderFields.forEach(f=>{(v[f]||[]).forEach(e=>{builderRecords++;const n=builderNames[e.data];if(n)builderSeen[n]=Math.max(builderSeen[n]||0,e.lvl||1)})});
   const builderBase={records:builderRecords,items:Object.entries(builderSeen).map(([name,lvl])=>({name,lvl})).sort((a,b)=>a.name.localeCompare(b.name))};
+  if(thEntry&&thEntry.timer)evolving.push({name:'Centro de Vila',sec:thEntry.timer,queue:'builder',field:'buildings',id:1000001,lvl:th});
+  (v.helpers||[]).forEach(e=>{if(e.timer)evolving.push({name:knownNames[e.data]||'Ajudante',sec:e.timer,queue:'helper',field:'helpers',id:e.data,lvl:e.lvl})});
+  builderFields.forEach(f=>{(v[f]||[]).forEach(e=>{if(e.timer)evolving.push({name:builderNames[e.data]||'Vila do Construtor',sec:e.timer,queue:f==='units2'?'starlab':'builderbase',field:f,id:e.data,lvl:e.lvl})})});
   const builderDays=(queues.builder+queues.hero)/86400/builders;
   const days=Math.max(builderDays,(queues.lab||0)/86400,(queues.pet||0)/86400);
   const pct=totalLevels?Math.round(doneLevels/totalLevels*1000)/10:0;
-  return{th,builders,rows,queues,queueStats,walls,unknown,builderBase,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||''};
+  return{th,builders,rows,queues,queueStats,walls,unknown,builderBase,lab:{lvl:labLvl,max:labMax,upgradeSec:labUpgradeSec,researchSec:queues.lab||0},costs,days,pct,evolving:evolving.sort((a,b)=>a.sec-b.sec),tag:v.tag||'',timestamp:v.timestamp||0};
 }
 function fmtDur(sec){
   if(!sec)return'—';const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600);
@@ -556,6 +559,65 @@ function costText(c){
   const labels=LANG==='en'?{gold:'Gold',elixir:'Elixir',dark:'Dark Elixir',gems:'Gems',shiny:'Shiny Ore',glowy:'Glowy Ore',starry:'Starry Ore'}:D.game.constants.costLabel;
   return Object.entries(c).filter(([,v])=>v>0).map(([r,v])=>fmt(v)+' '+(labels[r]||r)).join(' · ')||'—';
 }
+
+/* ---------- v39: Minhas vilas, filas agora e avisos ---------- */
+const QUEUE_META={builder:['🔨','Construtor'],lab:['🧪','Laboratório'],pet:['🐾','Casa dos Pets'],hero:['👑','Herói'],helper:['🧑‍🔧','Ajudante'],builderbase:['🏝️','Vila do Construtor'],starlab:['⭐','Laboratório Estelar']};
+function snapshotBase(v,savedAt){const t=Number(v&&v.timestamp||0);const ts=t>1e12?t:t>1e9?t*1000:0;return ts||savedAt||Date.now()}
+function queueEvents(r,base,tag){return (r.evolving||[]).map(e=>({...e,tag:tag||r.tag||'',finish:base+e.sec*1000,remain:Math.max(0,Math.round((base+e.sec*1000-Date.now())/1000))})).sort((a,b)=>a.finish-b.finish)}
+function finishText(ev){return ev.remain>0?fmtDur(ev.remain)+' · '+new Date(ev.finish).toLocaleString(locale(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'já terminou — exporte de novo para atualizar'}
+function queueSummary(r,base){
+ const ev=queueEvents(r,base);const busy=ev.filter(e=>e.queue==='builder'||e.queue==='hero').length;
+ const by=q=>ev.filter(e=>e.queue===q);
+ return{ev,busy,free:Math.max(0,r.builders-busy),nextBuilder:ev.find(e=>e.queue==='builder'||e.queue==='hero'),lab:by('lab')[0],pet:by('pet')[0],hero:by('hero')[0],helper:by('helper')[0],builderbase:ev.find(e=>e.queue==='builderbase'||e.queue==='starlab')};
+}
+function eventsHTML(ev,limit){return ev.slice(0,limit||30).map(e=>`<p class="queue-row"><span>${(QUEUE_META[e.queue]||['⏳','Fila'])[0]} <strong>${esc(e.name)}</strong>${e.tag?' · '+esc(e.tag):''}<br><small>${esc((QUEUE_META[e.queue]||[])[1]||e.queue)} · ${esc(finishText(e))}</small></span><button class="btn ghost alarm-event" data-title="${esc(e.name+' pronto'+(e.tag?' · '+e.tag:''))}" data-when="${e.finish}" data-kind="${e.queue==='lab'||e.queue==='starlab'?'laboratorio':e.queue==='hero'?'heroi':'construtor'}">⏰ Avisar</button></p>`).join('')||'<p>Nenhuma fila ativa nesta foto. Exporte o JSON de novo depois de iniciar uma evolução.</p>'}
+function filasAgoraHTML(r,base){
+ const q=queueSummary(r,base);
+ const line=(label,ev,empty)=>`<div class="item"><strong>${label}</strong><p>${ev?esc(ev.name)+'<br>'+esc(finishText(ev)):empty}</p></div>`;
+ return `<div class="filas-card" id="filasAgora"><h3>⏱️ Filas agora</h3>
+ <div class="big">${q.free}/${r.builders}</div><p><strong>construtores livres</strong> · ${q.busy} ocupado(s)${q.nextBuilder?'<br>Próximo a liberar: <strong>'+esc(q.nextBuilder.name)+'</strong> · '+esc(finishText(q.nextBuilder)):''}</p>
+ <div class="grid2">${line('🧪 Laboratório',q.lab,'Nenhuma pesquisa ativa nesta foto.')}${line('🐾 Casa dos Pets',q.pet,r.th>=14?'Nenhum pet evoluindo nesta foto.':'Pets ainda não liberados neste CV.')}${line('👑 Heróis',q.hero,'Nenhum herói evoluindo nesta foto.')}${line('🧑‍🔧 Ajudantes',q.helper,'Nenhum ajudante com tempo nesta foto.')}${line('🏝️ Vila do Construtor',q.builderbase,'Nenhuma fila ativa na Vila do Construtor nesta foto.')}</div>
+ <h4>Ordem de término</h4>${eventsHTML(q.ev,30)}
+ <p><button class="btn alarm-all" data-tag="${esc(r.tag||'')}">🔔 Avisar de tudo</button> <button class="btn sec ics-all" data-tag="${esc(r.tag||'')}">📅 Calendário de tudo (.ics)</button></p>
+ <p><small>Foto do JSON: se iniciar outra evolução no jogo, exporte e cole de novo. Ajudantes, poções e boosts podem não vir completos no export.</small></p></div>`;
+}
+function savedVillageRows(){
+ const seen=new Map();
+ for(const s of store.get('scans',[])){try{const v=JSON.parse(s.json);const tag=(v.tag||s.tag||'').toUpperCase();const key=tag||s.id;if(!seen.has(key))seen.set(key,{...s,v,tag,base:snapshotBase(v,s.savedAt)})}catch(e){}}
+ return[...seen.values()].map(s=>{const r=scanVillage(s.v);return{...s,r,q:queueSummary(r,s.base)}}).sort((a,b)=>((a.q.ev[0]?.finish||Infinity)-(b.q.ev[0]?.finish||Infinity)));
+}
+function minhasVilasHTML(){
+ const rows=savedVillageRows();if(!rows.length)return'';
+ const all=rows.flatMap(s=>queueEvents(s.r,s.base,s.tag)).sort((a,b)=>a.finish-b.finish);
+ return `<section class="card" id="minhasVilas"><h2>🏰 Minhas vilas</h2><p>Todas as contas salvas neste aparelho, em ordem do próximo término. Salvar a mesma tag atualiza a foto, sem duplicar.</p>
+ ${rows.map(s=>`<div class="item village-card"><h3>CV${s.r.th}${s.tag?' · '+esc(s.tag):''} · ${s.r.pct}%</h3>
+ <p><strong>${s.q.free}/${s.r.builders} construtores livres</strong> · ${s.q.busy} ocupado(s)${s.q.nextBuilder?'<br>Próximo construtor: '+esc(s.q.nextBuilder.name)+' · '+esc(finishText(s.q.nextBuilder)):''}
+ <br>🧪 Lab: ${s.q.lab?esc(s.q.lab.name)+' · '+esc(finishText(s.q.lab)):'sem pesquisa ativa'}<br>🐾 Pets: ${s.q.pet?esc(s.q.pet.name)+' · '+esc(finishText(s.q.pet)):(s.r.th>=14?'sem pet evoluindo':'não liberados neste CV')}
+ ${Date.now()-s.base>86400000?'<br><strong>⚠️ Foto antiga:</strong> exporte de novo para conferir os tempos.':''}</p>
+ <p><button class="btn ghost reopen-scan" data-id="${s.id}">Reabrir</button> <button class="btn ghost alarm-village" data-id="${s.id}">🔔 Avisar de tudo</button> <button class="btn ghost ics-village" data-id="${s.id}">📅 Calendário</button> <button class="btn ghost delete-scan" data-id="${s.id}">Apagar</button></p></div>`).join('')}
+ <h3>🗓️ Linha do tempo de todas as vilas</h3>
+ <label>Filtrar fila<select id="queueFilter"><option value="all">Todas</option>${Object.entries(QUEUE_META).map(([k,m])=>`<option value="${k}">${m[0]} ${m[1]}</option>`).join('')}</select></label>
+ <div id="queueTimeline">${eventsHTML(all,60)}</div>
+ <p><button class="btn alarm-all-villages">🔔 Avisar de tudo</button> <button class="btn sec ics-all-villages">📅 Calendário de tudo (.ics)</button></p></section>`;
+}
+function addAlarms(events){
+ let list=alarms(),added=0;const keys=new Set(list.map(a=>a.title+'|'+a.when));
+ for(const e of events){if(e.finish<=Date.now())continue;const title=e.name+' pronto'+(e.tag?' · '+e.tag:'');const key=title+'|'+e.finish;if(keys.has(key)||list.length>=60)continue;list.push({id:Date.now().toString(36)+added,title,kind:e.queue==='lab'||e.queue==='starlab'?'laboratorio':e.queue==='hero'?'heroi':'construtor',when:e.finish,repeat:'none'});keys.add(key);added++}
+ store.set('alarms',list);if(added)bump('alarms',added);return added;
+}
+function icsMany(events){
+ const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';const now=f(new Date());
+ const body=events.filter(e=>e.finish>Date.now()).map((e,i)=>['BEGIN:VEVENT','UID:varredura-'+e.finish+'-'+i+'@varreduradavila','DTSTAMP:'+now,'DTSTART:'+f(new Date(e.finish)),'SUMMARY:⏰ '+e.name+' pronto'+(e.tag?' · '+e.tag:''),'DESCRIPTION:Alarme da Varredura da Vila — Clash of Clans (BR VIRTUAL 10) — material de fã.','END:VEVENT'].join('\r\n')).join('\r\n');
+ if(!body){toast('Nenhum término futuro para o calendário.');return}
+ const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BR VIRTUAL 10//Varredura da Vila Clash of Clans//PT',body,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));
+ const a=document.createElement('a');a.href=url;a.download='varredura-filas.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function bindQueueButtons(root,getEvents){
+ root.querySelectorAll('.alarm-event').forEach(b=>b.onclick=()=>{const n=addAlarms([{name:b.dataset.title.replace(/ pronto.*$/,''),tag:'',queue:b.dataset.kind==='laboratorio'?'lab':b.dataset.kind==='heroi'?'hero':'builder',finish:Number(b.dataset.when)}]);toast(n?'⏰ Alarme programado neste aparelho!':'Esse alarme já existe ou o tempo já passou.')});
+ const all=root.querySelector('.alarm-all');if(all)all.onclick=()=>toast(addAlarms(getEvents())+' alarme(s) programado(s) neste aparelho!');
+ const ics=root.querySelector('.ics-all');if(ics)ics.onclick=()=>icsMany(getEvents());
+}
+
 let lastScan=null,lastVillage=null;
 function renderScanResult(v,isDemo){
   const r=scanVillage(v);lastScan=r;lastVillage=v;
@@ -576,6 +638,7 @@ function renderScanResult(v,isDemo){
     <div class="progress"><i style="width:${Math.min(100,r.pct)}%"></i></div>
     <p><strong>${r.days<1?fmtDur(r.days*86400):fmtLongDur(r.days*86400)+' ('+Math.ceil(r.days)+' dias)'}</strong> para maximizar (estimativa com filas sempre ocupadas) — data estimada: <strong>${date}</strong>.</p>
     <label>Construtores trabalhando<select id="buildersSel">${[1,2,3,4,5,6].map(n=>`<option${n===r.builders?' selected':''}>${n}</option>`).join('')}</select></label>
+    ${filasAgoraHTML(r,snapshotBase(v))}
     <div class="grid2">${q('🔨 Construtores ('+r.builders+')',r.queues.builder,r.builders,'builder')}${q('🧪 Laboratório',r.queues.lab,1,'lab',labDetail)}${q('🐾 Casa dos Pets',r.queues.pet,1,'pet')}${q('👑 Heróis',r.queues.hero,r.builders,'hero')}</div>
     <p>🧪 <strong>Laboratório no CV${r.th}:</strong> nível máximo do prédio é <strong>${r.lab.max||'—'}</strong> (você está no ${r.lab.lvl}). Tempo de pesquisas até maximizar tropas, feitiços e máquinas de cerco neste CV: <strong>${r.lab.researchSec>0?fmtLongDur(r.lab.researchSec)+' ('+Math.ceil(r.lab.researchSec/86400)+' dias), pronto ~'+labDate:'já está maximizado 🎉'}</strong>, com o laboratório sempre pesquisando e sem itens mágicos.</p>
     <h3>💰 Gasto total para fechar o CV${r.th}</h3><p>Só itens e níveis liberados no CV${r.th}. Nada de CV acima entra nesta conta.</p><p>${esc(costText(r.costs))}</p>
@@ -600,15 +663,17 @@ function bindScanResult(root){
     const days=Math.max((r.queues.builder+r.queues.hero)/86400/r.builders,(r.queues.lab||0)/86400,(r.queues.pet||0)/86400);
     toast('Com '+r.builders+' construtores: '+fmtLongDur(days*86400)+' para maximizar');
   });
+  bindQueueButtons(root,()=>queueEvents(lastScan,snapshotBase(lastVillage)));
   root.querySelectorAll('.alarm-one').forEach(b=>b.addEventListener('click',()=>{
     const when=Date.now()+Number(b.dataset.sec)*1000;
     if(saveAlarm({id:Date.now().toString(36),title:b.dataset.title,kind:'construtor',when,repeat:'none'}))toast('⏰ Alarme programado neste aparelho!');
   }));
   const save=root.querySelector('#saveScan');
   if(save)save.addEventListener('click',()=>{
-    const scans=store.get('scans',[]);
-    scans.unshift({id:Date.now().toString(36),date:new Date().toLocaleString(locale()),th:lastScan.th,pct:lastScan.pct,json:JSON.stringify(lastVillage)});
-    store.set('scans',scans.slice(0,20));bump('savedScans',store.get('scans',[]).length,'set');toast('💾 Varredura salva neste aparelho!');render();
+    const tag=(lastVillage.tag||'').toUpperCase();
+    const scans=store.get('scans',[]).filter(s=>{if(!tag)return true;try{return (JSON.parse(s.json).tag||s.tag||'').toUpperCase()!==tag}catch(e){return true}});
+    scans.unshift({id:Date.now().toString(36),savedAt:Date.now(),tag,date:new Date().toLocaleString(locale()),th:lastScan.th,pct:lastScan.pct,json:JSON.stringify(lastVillage)});
+    store.set('scans',scans.slice(0,20));bump('savedScans',store.get('scans',[]).length,'set');toast('💾 Vila salva neste aparelho!');render();
   });
 }
 function videoCard(v,badge){
@@ -640,7 +705,7 @@ views.varredura=()=>{
   <button class="btn sec" id="doScan">🔍 Fazer varredura</button>
   <button class="btn ghost" id="demoScan">🧪 Testar com uma vila de exemplo</button>
   <div id="scanOut"></div></section>
-  ${scans.length?`<section class="card"><h2>💾 Varreduras salvas neste aparelho</h2>${scans.map(s=>`<p><strong>CV${s.th} · ${s.pct}%</strong> — ${esc(s.date)} <button class="btn ghost reopen-scan" data-id="${s.id}">Reabrir</button> <button class="btn ghost delete-scan" data-id="${s.id}">Apagar</button></p>`).join('')}</section>`:''}
+  ${minhasVilasHTML()}
   <section class="card"><p class="kicker">achou um amigo novo?</p><h2>Veja a vila do seu amigo</h2>
   <p>Isto <strong>não é varredura</strong>: é só visitar o perfil oficial do amigo pela tag dele.</p>
   <input id="friendTag" placeholder="Tag do amigo, ex.: #2PP0GL9Q" aria-label="Tag do amigo">
@@ -673,6 +738,14 @@ function bindVarredura(root){
   root.querySelectorAll('.delete-scan').forEach(b=>b.addEventListener('click',()=>{
     store.set('scans',store.get('scans',[]).filter(x=>x.id!==b.dataset.id));toast('Varredura apagada.');render(true);
   }));
+
+  const rowsById={};savedVillageRows().forEach(s=>rowsById[s.id]=s);
+  bindQueueButtons(root,()=>savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)));
+  root.querySelectorAll('.alarm-village').forEach(b=>b.onclick=()=>{const s=rowsById[b.dataset.id];toast(addAlarms(queueEvents(s.r,s.base,s.tag))+' alarme(s) programado(s)!')});
+  root.querySelectorAll('.ics-village').forEach(b=>b.onclick=()=>{const s=rowsById[b.dataset.id];icsMany(queueEvents(s.r,s.base,s.tag))});
+  const av=root.querySelector('.alarm-all-villages');if(av)av.onclick=()=>toast(addAlarms(savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)))+' alarme(s) programado(s)!');
+  const iv=root.querySelector('.ics-all-villages');if(iv)iv.onclick=()=>icsMany(savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)));
+  const qf=root.querySelector('#queueFilter');if(qf)qf.onchange=()=>{const all=savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)).sort((a,b)=>a.finish-b.finish);root.querySelector('#queueTimeline').innerHTML=eventsHTML(qf.value==='all'?all:all.filter(e=>e.queue===qf.value),60);bindQueueButtons(root,()=>all)};
   root.querySelector('#friendGo').addEventListener('click',async()=>{
     const raw=root.querySelector('#friendTag').value.trim().toUpperCase().replace(/^#/,'');
     const msg=root.querySelector('#friendMsg');
@@ -751,10 +824,10 @@ views.alarmes=()=>{
   ${list.length?list.map(a=>`<p><strong>${esc(a.title)}</strong> — ${new Date(a.when).toLocaleString(locale())}${a.repeat!=='none'?' · repete':''}${a.fired?' · já tocou':''}
     <button class="btn ghost ics-one" data-id="${a.id}">📅 .ics</button>
     <button class="btn ghost del-alarm" data-id="${a.id}">Apagar</button></p>`).join(''):'<p>Nenhum alarme ainda. Programe o primeiro aí em cima e desbloqueie o troféu Pontual ⏰</p>'}
-  </section>`;
+  <h3>🗓️ Próximos términos das vilas salvas</h3>${eventsHTML(savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)).sort((a,b)=>a.finish-b.finish),30)}<p><button class="btn alarm-all">🔔 Avisar de tudo</button> <button class="btn sec ics-all">📅 Calendário de tudo (.ics)</button></p></section>`;
 };
 function bindAlarmes(root){
-  bindAlarmForms(root);
+  bindAlarmForms(root);bindQueueButtons(root,()=>savedVillageRows().flatMap(s=>queueEvents(s.r,s.base,s.tag)));
   root.querySelector('#notifBtn').addEventListener('click',async()=>{
     if(!('Notification' in window)){toast('Este navegador não suporta notificações.');return}
     const p=await Notification.requestPermission();toast(p==='granted'?'🔔 Notificações permitidas!':'Notificações não permitidas — os alarmes tocam com o app aberto.');
@@ -1029,7 +1102,7 @@ async function boot(){
   try{
     const [layouts,skins,trophies,cat,game]=await Promise.all([
       loadJSON('data/layouts.json?v=20'),loadJSON('data/skins.json'),loadJSON('data/trophies.json'),
-      loadJSON('data/catalogue.json?v=38'),loadJSON('data/gamedata.json?v=32')]);
+      loadJSON('data/catalogue.json?v=39c'),loadJSON('data/gamedata.json?v=32')]);
     D.layouts=layouts.layouts||layouts;D.skins=skins.skins||skins;D.trophies=trophies.trophies||trophies;
     D.cat=cat.catalogue||cat;D.heroes=cat.heroes||D.cat.heroes;D.game=game;
     $('#versao').textContent='Versão '+D.cat.app.version+' · Tabela do jogo '+D.cat.app.gameBuild;

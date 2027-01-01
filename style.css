@@ -200,3 +200,10 @@ html.orient-vertical nav{flex-direction:column;flex-wrap:wrap;overflow-x:visible
 html.orient-vertical .tab-row{display:flex}
 html.orient-vertical .grid2>*,html.orient-vertical .grid>*{flex:1 1 100%;max-width:100%}
 html.orient-vertical ol,html.orient-vertical ul{columns:1}
+
+/* v39: Minhas vilas e filas */
+.filas-card{background:linear-gradient(180deg,#12315e,#0a1f3f);border:2px solid #38bdf8;border-radius:16px;padding:16px;margin:14px 0}
+.filas-card h3,.filas-card h4{color:#7dd3fc}
+.queue-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff22;padding:8px 0}
+.queue-row small{opacity:.85}.village-card{margin:10px 0}
+@media(max-width:560px){.queue-row{align-items:flex-start}.queue-row .btn{flex:0 0 auto}}
